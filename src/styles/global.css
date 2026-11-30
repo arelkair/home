@@ -20,62 +20,208 @@
 @theme {
   --font-sans: "Geist", "Geist Fallback", system-ui, sans-serif;
   --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
-  --animate-rise: rise 800ms var(--ease-out-quint) both;
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-  }
 }
 
 @theme inline {
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-heat: var(--heat);
 }
 
 :root {
-  --paper: #fafafa;
-  --ink: #141414;
-  --muted: #6b6b6b;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #0f0f0f;
-    --ink: #e8e8e8;
-    --muted: #8f8f8f;
-  }
+  --paper: #0d0d0d;
+  --ink: #f2f0ea;
+  --muted: #8f8d87;
+  --line: #262625;
+  --heat: #ff8a52;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    scrollbar-color: #3a3a38 var(--paper);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   :focus-visible {
-    outline: 1px solid var(--ink);
-    outline-offset: 3px;
+    outline: 2px solid var(--heat);
+    outline-offset: 4px;
   }
 
   ::selection {
-    background: var(--ink);
+    background: var(--heat);
     color: var(--paper);
+  }
+}
+
+@layer components {
+  .glow {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 0;
+    width: 44rem;
+    height: 44rem;
+    margin: -22rem 0 0 -22rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 120 60 / 0.3), rgb(124 82 255 / 0.15) 42%, transparent 70%);
+    filter: blur(48px);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(50vw, 30vh);
+    transition: opacity 900ms ease;
+  }
+
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    padding-block: 0.02em 0.1em;
+  }
+
+  .track {
+    display: flex;
+    flex: none;
+    animation: marquee var(--dur, 40s) linear infinite;
+  }
+
+  .track.back {
+    animation-direction: reverse;
+  }
+
+  .track > span {
+    flex: none;
+    padding-right: 0.3em;
+  }
+
+  .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--ink);
+  }
+
+  .work-name {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--ink);
+    background: linear-gradient(90deg, var(--ink) 50%, transparent 50%) no-repeat 100% 0 / 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: background-position 900ms var(--ease-out-quint);
+  }
+
+  .work-row:is(:hover, :focus-visible) .work-name {
+    background-position: 0 0;
+  }
+
+  .work-meta {
+    transition:
+      color 400ms ease,
+      translate 700ms var(--ease-out-quint);
+  }
+
+  .work-row:is(:hover, :focus-visible) .work-meta {
+    color: var(--ink);
+  }
+
+  .work-arrow {
+    transition:
+      rotate 700ms var(--ease-out-quint),
+      color 400ms ease;
+  }
+
+  .work-row:is(:hover, :focus-visible) .work-arrow {
+    rotate: 45deg;
+    color: var(--heat);
+  }
+
+  .sep {
+    display: inline-block;
+    width: 0.22em;
+    height: 0.22em;
+    margin: 0 0.5em 0.18em 0.5em;
+    border-radius: 50%;
+    background: var(--heat);
+    vertical-align: middle;
+  }
+
+  .hello {
+    transition: color 600ms var(--ease-out-quint);
+  }
+
+  .hello:hover {
+    color: var(--heat);
+  }
+
+  .hello svg {
+    transition: translate 700ms var(--ease-out-quint);
+  }
+
+  .hello:hover svg {
+    translate: 0.06em -0.06em;
+  }
+
+  .nav-link {
+    color: var(--muted);
+    transition: color 300ms ease;
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
+  .social {
+    transition:
+      color 300ms ease,
+      translate 600ms var(--ease-out-quint);
+  }
+
+  .social:hover {
+    color: var(--heat);
+    translate: 0.375rem 0;
+  }
+
+  @media (hover: none) {
+    .work-name {
+      background-position: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+    }
+
+    .glow {
+      opacity: 1;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
+    }
   }
 }
 
 @utility link {
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--line);
   transition: text-decoration-color 250ms ease;
 
   &:hover {
-    text-decoration-color: currentColor;
+    text-decoration-color: var(--heat);
   }
 }

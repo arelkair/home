@@ -1,35 +1,90 @@
 ---
 import Base from "../layouts/Base.astro";
 import { projects } from "../data/projects";
+import { links } from "../data/links";
+
+const rows: { text: string; outline?: boolean; back?: boolean; dur: string }[] = [
+  { text: "Reverse engineering", dur: "46s" },
+  { text: "Static recompilation", outline: true, back: true, dur: "58s" },
+  { text: "Low-level systems", dur: "52s" },
+];
+
+const tools = ["C++", "PowerPC", "TypeScript", "JavaScript", "PixiJS", "Astro", "Tailwind CSS"];
+const arrow = "M2 8 8 2M3.5 2H8v4.5";
+const gutter = "px-[clamp(1.25rem,2.5vw,2.25rem)]";
 ---
 
 <Base path="">
-  <p class="mb-10 max-w-160 motion-safe:animate-rise">
-    Developer focused on reverse engineering, static recompilation, low-level systems and AI, building complex projects from the ground up to learn how things work.
-  </p>
-  <ul class="-mx-4 grid gap-1 max-sm:-mx-3">
-    {
-      projects.map((project, i) => (
-        <li class="motion-safe:animate-rise" style={`animation-delay:${150 + i * 130}ms`}>
-          <a
-            class="group relative isolate grid transition-transform duration-300 active:scale-[0.995] grid-cols-[15rem_minmax(0,1fr)] gap-x-6 gap-y-0.5 px-4 py-3.5 before:absolute before:inset-0 before:-z-10 before:-translate-x-3 before:bg-ink/5 before:opacity-0 before:transition-[opacity,translate] before:duration-500 before:ease-[cubic-bezier(0.23,1,0.32,1)] hover:before:translate-x-0 hover:before:opacity-100 focus-visible:before:translate-x-0 focus-visible:before:opacity-100 max-sm:grid-cols-1 max-sm:p-3"
-            href={project.href}
-            target="_blank"
-            rel="noopener"
-          >
-            <span class="leading-[1.4] font-semibold transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5">
-              {project.name}
-              <span class="ml-1.5 inline-block -translate-x-1 translate-y-0.5 text-[0.875rem] font-normal text-muted opacity-0 transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-0 group-hover:translate-y-0 group-hover:text-ink group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 pointer-coarse:translate-x-0 pointer-coarse:translate-y-0 pointer-coarse:opacity-100" aria-hidden="true"><svg class="size-2.5 translate-y-px" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg></span>
-            </span>
-            <span class="grid">
-              <span>{project.summary}</span>
-              <span class="text-[0.9375rem] text-muted tabular-nums transition-colors duration-500 group-hover:text-ink group-focus-visible:text-ink">
-                {project.status} since {project.since}
+  <section aria-labelledby="intro-title">
+    <h1 class="sr-only" id="intro-title">Arel Kair: reverse engineering, static recompilation and low-level systems</h1>
+    <div class="pt-[clamp(1.5rem,7vh,5rem)] pb-[clamp(2rem,8vh,5rem)] text-[clamp(3.25rem,13vw,15rem)] leading-[0.86] max-sm:text-[19vw] font-bold tracking-[-0.055em]" aria-hidden="true">
+      {
+        rows.map((row) => (
+          <div class="marquee">
+            <div class:list={["track", { back: row.back }]} style={`--dur:${row.dur}`}>
+              {[0, 1].map(() => (
+                <>
+                  <span class:list={{ outline: row.outline }}>{row.text}</span>
+                  <span class:list={{ outline: row.outline }}>{row.text}</span>
+                </>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <div class:list={["grid gap-x-8 gap-y-6 border-t border-line pt-7 pb-[clamp(5rem,16vh,10rem)] md:grid-cols-3", gutter]}>
+      <p class="max-w-[38ch] text-muted">Developer focused on reverse engineering, static recompilation, low-level systems and AI, building complex projects from the ground up to learn how things work.</p>
+      <p class="max-w-[30ch] md:col-start-3">
+        <span class="text-muted">Now</span><br />
+        Recompiling Wii Party from PowerPC into native C++ for Windows and Linux.
+      </p>
+    </div>
+  </section>
+
+  <section class="scroll-mt-4" id="work" aria-labelledby="work-title">
+    <h2 class="sr-only" id="work-title">Work</h2>
+    <ul class="border-b border-line">
+      {
+        projects.map((project) => (
+          <li class="border-t border-line">
+            <a class:list={["work-row grid items-center gap-x-10 gap-y-4 py-[clamp(1.75rem,4vh,3rem)] lg:grid-cols-[minmax(0,1fr)_22rem]", gutter]} href={project.href} target="_blank" rel="noopener">
+              <span class="work-name text-[clamp(2.75rem,8.5vw,9rem)] leading-[0.92] font-bold tracking-[-0.05em]">{project.name}</span>
+              <span class="work-meta grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 text-[0.9375rem] text-muted">
+                <span>{project.summary}</span>
+                <svg class="work-arrow size-3.5 translate-y-1 text-ink" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d={arrow} /></svg>
+                <span class="mt-3 text-ink">{project.stack}</span>
               </span>
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="scroll-mt-4 py-[clamp(5rem,16vh,10rem)]" id="tools" aria-labelledby="tools-title">
+    <h2 class:list={["mb-6 text-[0.9375rem] text-muted", gutter]} id="tools-title">Tools I use</h2>
+    <p class="sr-only">{tools.join(", ")}</p>
+    <div class="marquee text-[clamp(2rem,5.5vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]" aria-hidden="true">
+      <div class="track back" style="--dur:40s">
+        {[0, 1].map(() => tools.map((tool) => <span class="!pr-0">{tool}<i class="sep"></i></span>))}
+      </div>
+    </div>
+  </section>
+
+  <section class:list={["scroll-mt-4 border-t border-line pt-[clamp(3rem,10vh,6rem)] pb-8", gutter]} id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">
+      <a class="hello inline-flex items-start gap-[0.12em] text-[clamp(4rem,17vw,19rem)] leading-[0.82] font-bold tracking-[-0.06em]" href={links[0].href} rel="me">
+        Say hello
+        <svg class="mt-[0.1em] size-[0.28em]" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true"><path d={arrow} /></svg>
+      </a>
+    </h2>
+    <div class="mt-[clamp(3rem,8vh,5rem)] grid gap-8 md:grid-cols-3">
+      <p class="max-w-[32ch] text-muted">The quickest way to reach me is a message on X. Everything I build lands on GitHub first.</p>
+      <ul class="grid gap-1 text-[clamp(1.375rem,2vw,1.75rem)] font-semibold tracking-[-0.03em]">
+        {links.map((link) => <li><a class="social inline-block" href={link.href} rel="me">{link.label}</a></li>)}
+      </ul>
+      <p class="self-end text-[0.875rem] text-muted md:text-right">Arel Kair, 2026</p>
+    </div>
+  </section>
 </Base>
