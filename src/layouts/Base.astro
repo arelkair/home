@@ -35,7 +35,7 @@ const person = {
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0d0d0d" />
+    <meta name="theme-color" content="#1b0d5a" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
@@ -55,7 +55,7 @@ const person = {
       <header class="flex items-center justify-between gap-6 px-[clamp(1.25rem,2.5vw,2.25rem)] py-6">
         <a class="font-semibold tracking-[-0.01em]" href="/">Arel Kair</a>
         <nav class="-mr-2.5 flex text-[0.9375rem]" aria-label="Sections">
-          {[["Work", "/#work"], ["Tools", "/#tools"], ["Contact", "/#contact"]].map(([label, href]) => <a class="nav-link px-2.5 py-1" href={href}>{label}</a>)}
+          {[["Work", "/#work"], ["Tools", "/#tools"], ["Contact", "/#contact"]].map(([label, href]) => <a class="nav-link px-2.5 py-2" href={href}>{label}</a>)}
         </nav>
       </header>
       <main id="main" class="flex-1">
@@ -68,8 +68,8 @@ const person = {
         if (!glow || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         let x = innerWidth / 2, y = innerHeight * 0.3, tx = x, ty = y, moving = false;
         const step = () => {
-          x += (tx - x) * 0.08;
-          y += (ty - y) * 0.08;
+          x += (tx - x) * 0.24;
+          y += (ty - y) * 0.24;
           glow.style.transform = `translate(${x}px, ${y}px)`;
           moving = Math.abs(tx - x) + Math.abs(ty - y) > 0.5;
           if (moving) requestAnimationFrame(step);
