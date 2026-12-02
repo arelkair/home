@@ -1,57 +1,68 @@
 ---
 import Base from "../layouts/Base.astro";
+import Eclipse from "../components/Eclipse.astro";
 import { projects } from "../data/projects";
 import { links } from "../data/links";
+import { certifications, formatMonth } from "../data/certifications";
 
-const rows: { text: string; outline?: boolean; back?: boolean; dur: string }[] = [
-  { text: "Reverse engineering", dur: "46s" },
-  { text: "Static recompilation", outline: true, back: true, dur: "58s" },
-  { text: "Low-level systems", dur: "52s" },
+const x = links.find((link) => link.label === "X")!;
+const github = links.find((link) => link.label === "GitHub")!;
+const recomp = projects[0];
+
+const steps = [
+  { name: "PowerPC machine code", note: "Wii Party as it ships on the disc" },
+  { name: "C++ source", note: "The game's code, translated statically" },
+  { name: "Native program", note: "Windows and Linux, with no emulator" },
 ];
-
-const tools = ["C++", "PowerPC", "TypeScript", "JavaScript", "PixiJS", "Astro", "Tailwind CSS"];
-const hello = [..."Say hello"];
-const arrow = "M2 8 8 2M3.5 2H8v4.5";
-const gutter = "px-[clamp(1.25rem,2.5vw,2.25rem)]";
 ---
 
 <Base path="">
-  <section aria-labelledby="intro-title">
-    <h1 class="sr-only" id="intro-title">Arel Kair: reverse engineering, static recompilation and low-level systems</h1>
-    <div class="hero pt-[clamp(1rem,7vh,5rem)] pb-[clamp(2.5rem,8vh,5rem)] text-[clamp(3.25rem,13vw,15rem)] leading-[0.86] max-sm:text-[19vw] font-bold tracking-[-0.055em]" aria-hidden="true">
-      {
-        rows.map((row, i) => (
-          <div class="marquee">
-            <div class:list={["track", { back: row.back }]} style={`--dur:${row.dur};--d:${i * 110}ms`}>
-              {[0, 1].map(() => (
-                <>
-                  <span class:list={{ outline: row.outline }}>{row.text}</span>
-                  <span class:list={{ outline: row.outline }}>{row.text}</span>
-                </>
-              ))}
-            </div>
-          </div>
-        ))
-      }
+  <section class="hero screen" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 class="hero-title" id="hero-title" data-reveal>Reverse engineering, static recompilation, cybersecurity, robotics, 3D printing, retro consoles, vintage technology and more.</h1>
+      <p class="hero-line" data-reveal>Building complex projects from the ground up to learn how things work.</p>
+      <p class="actions" data-reveal>
+        <a class="button" href={x.href} target="_blank" rel="me noopener">Message me on X</a>
+        <a class="text-link" href={github.href} target="_blank" rel="me noopener">GitHub</a>
+      </p>
     </div>
-    <div class:list={["grid gap-x-8 gap-y-6 pb-[clamp(4rem,16vh,10rem)] md:grid-cols-3", gutter]}>
-      <p class="reveal max-w-[38ch] text-muted" style="--d:520ms">Developer focused on reverse engineering, static recompilation, low-level systems and AI, building complex projects from the ground up to learn how things work.</p>
-      <p class="reveal max-w-[30ch] md:col-start-3" style="--d:620ms"><span class="text-muted">Now</span><br />Recompiling Wii Party from PowerPC into native C++ for Windows and Linux.</p>
-    </div>
+    <Eclipse class="hero-eclipse" haze />
   </section>
 
-  <section class="scroll-mt-4" id="work" aria-labelledby="work-title">
-    <h2 class="sr-only" id="work-title">Work</h2>
-    <ul>
+  <section class="now screen" aria-labelledby="now-title" data-moment="flow">
+    <h2 class="section-title" id="now-title">Recompiling Wii Party for PC.</h2>
+    <p class="section-line">From PowerPC into native C++ for Windows and Linux.</p>
+    <ol class="flow">
+      {
+        steps.map((step, i) => (
+          <>
+            {i > 0 && (
+              <li class="flow-link" aria-hidden="true" style={`--i:${i - 1}`}>
+                <svg viewBox="0 0 40 12"><path pathLength="1" d="M1 6H38M33 1.5 38 6 33 10.5" /></svg>
+              </li>
+            )}
+            <li class:list={["flow-node", { focal: i === steps.length - 1 }]}>
+              <span class="flow-name">{step.name}</span>
+              <span class="flow-note">{step.note}</span>
+            </li>
+          </>
+        ))
+      }
+    </ol>
+    <p><a class="text-link" href={recomp.href} target="_blank" rel="noopener">See the code on GitHub</a></p>
+  </section>
+
+  <section class="work screen" id="work" aria-labelledby="work-title">
+    <h2 class="section-title" id="work-title">Work</h2>
+    <ul class="projects">
       {
         projects.map((project) => (
           <li>
-            <a class:list={["work-row grid items-center gap-x-10 gap-y-4 py-[clamp(1.5rem,4vh,3rem)] lg:grid-cols-[minmax(0,1fr)_22rem]", gutter]} href={project.href} target="_blank" rel="noopener">
-              <span class="work-name text-[clamp(2.75rem,8.5vw,9rem)] leading-[0.92] font-bold tracking-[-0.05em]">{project.name}</span>
-              <span class="work-meta grid max-w-[34rem] grid-cols-[minmax(0,1fr)_auto] gap-x-6 text-[0.9375rem] text-muted">
+            <a class="project" href={project.href} target="_blank" rel="noopener">
+              <span class="project-name" translate="no">{project.name}</span>
+              <span class="project-meta">
                 <span>{project.summary}</span>
-                <svg class="work-arrow size-3.5 translate-y-1 text-ink" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d={arrow} /></svg>
-                <span class="mt-3 text-ink">{project.stack}</span>
+                <span class="project-stack">{project.stack}</span>
               </span>
             </a>
           </li>
@@ -60,29 +71,36 @@ const gutter = "px-[clamp(1.25rem,2.5vw,2.25rem)]";
     </ul>
   </section>
 
-  <section class="scroll-mt-4 py-[clamp(4rem,16vh,10rem)]" id="tools" aria-labelledby="tools-title">
-    <h2 class="sr-only" id="tools-title">Tools</h2>
-    <p class="sr-only">{tools.join(", ")}</p>
-    <div class="marquee text-[clamp(2rem,5.5vw,5.5rem)] leading-none font-semibold tracking-[-0.04em]" aria-hidden="true">
-      <div class="track back" style="--dur:40s">
-        {[0, 1].map(() => tools.map((tool) => <span class="!pr-0">{tool}<i class="sep"></i></span>))}
-      </div>
-    </div>
+  <section class="certifications screen" id="certifications" aria-labelledby="certifications-title">
+    <h2 class="section-title" id="certifications-title">Certifications</h2>
+    <ul class="projects">
+      {
+        certifications.map((cert) => (
+          <li>
+            <a class="project" href={cert.href} target="_blank" rel="noopener">
+              <span class="project-name">{cert.name}</span>
+              <span class="project-meta">
+                <span>
+                  {cert.issuer}, <time datetime={cert.issued.toISOString().slice(0, 10)}>{formatMonth(cert.issued)}</time>
+                </span>
+                <span class="project-stack">Verify on Credly</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <section class:list={["dawn scroll-mt-4 pb-[clamp(4rem,12vh,7rem)]", gutter]} id="contact" aria-labelledby="contact-title">
-    <h2 class="hello-title" id="contact-title">
-      <a class="hello inline-flex items-start gap-[0.12em] text-[clamp(4rem,17vw,19rem)] leading-[0.82] font-bold tracking-[-0.06em]" href={links[0].href} rel="me">
-        <span class="sr-only">Say hello</span>
-        <span aria-hidden="true">{hello.map((ch, i) => <span class="ch" style={`--i:${i}`}>{ch === " " ? " " : ch}</span>)}</span>
-        <svg class="mt-[0.1em] size-[0.28em]" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="0.9" aria-hidden="true"><path d={arrow} /></svg>
-      </a>
-    </h2>
-    <div class="mt-[clamp(2.5rem,8vh,5rem)] grid gap-8 md:grid-cols-3">
-      <p class="max-w-[32ch] text-muted">The quickest way to reach me is a message on X. Everything I build lands on GitHub first.</p>
-      <ul class="grid text-[clamp(1.375rem,2vw,1.75rem)] font-semibold tracking-[-0.03em]">
-        {links.map((link) => <li><a class="social inline-block py-1" href={link.href} rel="me">{link.label}</a></li>)}
+  <section class="contact screen" id="contact" aria-labelledby="contact-title">
+    <div class="contact-copy">
+      <h2 class="section-title" id="contact-title">Say hello.</h2>
+      <p class="section-line">The quickest way to reach me is a message on X. Everything I build lands on GitHub first.</p>
+      <ul class="links">
+        {links.map((link) => <li><a class="text-link" href={link.href} target="_blank" rel="me noopener">{link.label}</a></li>)}
       </ul>
+      <p class="legal-name">Arel Kair is the name I publish under. My legal name is <span translate="no">Mateo Fresco Canicoba</span>.</p>
+      <p class="fine-links"><a class="text-link" href="/accessibility">Accessibility</a></p>
     </div>
   </section>
 </Base>

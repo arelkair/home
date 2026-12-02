@@ -1,0 +1,47 @@
+---
+import Base from "../layouts/Base.astro";
+import { links } from "../data/links";
+
+const x = links.find((link) => link.label === "X")!;
+---
+
+<Base path="/accessibility" title="Accessibility" description="How arelkair.dev works with the keyboard, screen readers and your system settings.">
+  <article class="post screen">
+    <header class="post-header">
+      <a class="back" href="/">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        Back to home
+      </a>
+      <h1 class="post-title">Accessibility</h1>
+      <p class="post-date">Last reviewed on 2 December 2026</p>
+    </header>
+    <div class="prose">
+      <p>This site aims to meet WCAG 2.2 at level AA. It has no accessibility widget: it is built to work with the tools and settings you already use.</p>
+
+      <h2>Keyboard</h2>
+      <ul>
+        <li>Press Tab once to show a link that skips straight to the content.</li>
+        <li>Tab and Shift+Tab move through every link in reading order, and Enter opens the focused one.</li>
+        <li>The focused link always has a visible outline.</li>
+      </ul>
+
+      <h2>Your system settings</h2>
+      <ul>
+        <li>With reduce motion turned on, nothing animates and scrolling is not smoothed.</li>
+        <li>With increase contrast turned on, secondary text and dividers get brighter and the background grid is removed.</li>
+        <li>Windows contrast themes replace the site's colours with yours.</li>
+        <li>Text sizes use relative units, so browser zoom and font size settings work up to 400%.</li>
+      </ul>
+
+      <h2>Screen readers</h2>
+      <ul>
+        <li>Each page has a header, navigation and main landmark, and headings follow the order of the page.</li>
+        <li>The logo and the moon are decorative and are hidden from screen readers.</li>
+        <li>Links to other sites open in a new tab, and links on this site open in the same one.</li>
+      </ul>
+
+      <h2>Something not working?</h2>
+      <p>Send me a message on <a href={x.href} target="_blank" rel="me noopener">X</a> with the page and what went wrong, and I will fix it.</p>
+    </div>
+  </article>
+</Base>

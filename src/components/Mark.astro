@@ -1,0 +1,28 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg class:list={["mark", className]} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">
+  <defs>
+    <mask id="mark-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <path
+        class="mark-trace"
+        d="M188.96 128A64.88 64.88 0 1 0 124.08 192.88H228"
+        fill="none"
+        stroke="#fff"
+        stroke-width="70"
+        pathLength="1"
+        stroke-dasharray="1 1"
+        stroke-dashoffset="0"
+      />
+    </mask>
+  </defs>
+  <path
+    class="mark-shape"
+    d="M226.00 163.69L99.81 163.69A11.42 11.42 0 0 1 88.40 152.27L88.40 103.73A11.42 11.42 0 0 1 99.81 92.31L148.35 92.31A11.42 11.42 0 0 1 159.77 103.73L159.77 128.00L218.16 128.00A94.08 94.08 0 1 0 124.08 222.08L226.00 222.08Z"
+  />
+</svg>

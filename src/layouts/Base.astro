@@ -2,24 +2,28 @@
 import "../styles/global.css";
 import geist from "../assets/fonts/geist.woff2?url";
 import { links } from "../data/links";
+import Mark from "../components/Mark.astro";
 
 interface Props {
   path: string;
   title?: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { path, title, description } = Astro.props;
+const { path, title, description, noindex = false } = Astro.props;
 const site = Astro.site!.origin;
 const pageTitle = title ? `${title}, Arel Kair` : "Arel Kair";
 const pageDescription = description ?? "Arel Kair works on computers and reverse engineering: a static recompilation of Wii Party for PC, plus Nivra and Pool.";
 const canonical = site + (path || "/");
 const isHome = path === "";
+const inBlog = path.startsWith("/blog");
 
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Arel Kair",
+  alternateName: "Mateo Fresco Canicoba",
   url: `${site}/`,
   sameAs: links.map((link) => link.href),
   address: { "@type": "PostalAddress", addressCountry: "ES" },
@@ -33,78 +37,38 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#1b0d5a" />
+    <meta name="theme-color" content="#111111" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site}/og.png`} />
+    <meta property="og:image" content={`${site}/og.png?v=3`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.svg?v=11" type="image/svg+xml" />
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
-  <body class="bg-paper font-sans text-[1.0625rem] leading-[1.55] font-normal text-ink antialiased max-sm:text-base">
-    <div class="glow" aria-hidden="true"></div>
-    <div class="relative z-[1] flex min-h-dvh flex-col">
-      <header class="flex items-center justify-between gap-6 px-[clamp(1.25rem,2.5vw,2.25rem)] py-6">
-        <a class="font-semibold tracking-[-0.01em]" href="/">Arel Kair</a>
-        <nav class="-mr-2.5 flex text-[0.9375rem]" aria-label="Sections">
-          {[["Work", "/#work"], ["Tools", "/#tools"], ["Contact", "/#contact"]].map(([label, href]) => <a class="nav-link px-2.5 py-2" href={href}>{label}</a>)}
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="site-header" data-reveal>
+        <a class="brand" href="/" aria-label="Arel Kair, home"><Mark class="brand-mark" /></a>
+        <nav class="nav" aria-label="Sections">
+          <a class="text-link" href="/blog" aria-current={inBlog ? "page" : undefined}>Blog</a>
+          <a class="text-link" href="/#contact">Contact</a>
         </nav>
       </header>
-      <main id="main" class="flex-1">
+      <main id="main" tabindex="-1">
         <slot />
       </main>
     </div>
-    <script is:inline>
-      (() => {
-        const glow = document.querySelector(".glow");
-        if (!glow || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        let x = innerWidth / 2, y = innerHeight * 0.3, tx = x, ty = y, moving = false;
-        const step = () => {
-          x += (tx - x) * 0.24;
-          y += (ty - y) * 0.24;
-          glow.style.transform = `translate(${x}px, ${y}px)`;
-          moving = Math.abs(tx - x) + Math.abs(ty - y) > 0.5;
-          if (moving) requestAnimationFrame(step);
-        };
-        addEventListener("pointermove", (e) => {
-          tx = e.clientX;
-          ty = e.clientY;
-          glow.style.opacity = "1";
-          if (!moving) {
-            moving = true;
-            requestAnimationFrame(step);
-          }
-        }, { passive: true });
-        document.documentElement.addEventListener("pointerleave", () => (glow.style.opacity = "0"));
-        document.querySelectorAll(".marquee").forEach((row) => {
-          const anim = row.querySelector(".track")?.getAnimations()[0];
-          if (!anim) return;
-          let rate = 1, target = 1, easing = false;
-          const ease = () => {
-            rate += (target - rate) * 0.07;
-            anim.playbackRate = rate;
-            easing = Math.abs(target - rate) > 0.005;
-            if (easing) requestAnimationFrame(ease);
-          };
-          const go = (value) => {
-            target = value;
-            if (!easing) {
-              easing = true;
-              requestAnimationFrame(ease);
-            }
-          };
-          row.addEventListener("pointerenter", () => go(0.12));
-          row.addEventListener("pointerleave", () => go(1));
-        });
-      })();
+    <script>
+      import "../scripts/motion";
     </script>
   </body>
 </html>

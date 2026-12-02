@@ -1,32 +1,30 @@
-# Personal Site
+# Architecture
 
-The portfolio of Arel Kair (arelkair.dev), built with Astro and Tailwind CSS v4 as a fully static site. The browser receives HTML with the stylesheet inlined, the font and images, and no JavaScript.
+The personal site of Arel Kair (arelkair.dev), built with Astro as a static site and deployed on Vercel from `main`.
 
-## Structure
+## Files
 
-- `src/pages/index.astro` - Home: a short intro and the three projects as rows, each linking to its GitHub repository in a new tab
-- `src/pages/404.astro` - Not found page
-- `src/layouts/Base.astro` - Document head, the header (name and tagline), the footer with links elsewhere, and the body classes that set the column
-- `src/data/projects.ts` - Every project: name, repository, summary, status and start date
-- `src/styles/global.css` - Tailwind import, the Geist font faces, the theme (colors, the rise animation), the light and dark variables and the `link` utility
-- `src/assets/fonts/geist.woff2` - Geist Sans, the Latin variable file from `@fontsource-variable/geist` (29 KB), copied here so the stylesheet can reference it. Its license is in `public/geist-OFL.txt`
-- `public/` - Favicon, social image, robots.txt and Geist's license
-- `vercel.json` - Deploy configuration: Astro framework, clean URLs, security headers (the CSP allows no scripts at all) and caching: one year on `/_astro/*`, one day on the other static files
+- `src/pages/index.astro` - the home page: topics, the Wii Party diagram, the projects and contact
+- `src/pages/blog/index.astro`, `src/pages/blog/[slug].astro` - the blog list and the post page
+- `src/pages/accessibility.astro` - the accessibility statement; update its review date and text when keyboard, contrast or motion behaviour changes
+- `src/content.config.ts` - the `blog` collection, read from `src/content/blog/*.md`
+- `src/data/` - projects, certifications, links and the post helpers; a new certification is one entry in `certifications.ts`, linked to its Credly page
+- Blog images go next to the post and are referenced with a relative path, so Astro adds their width and height
+- `src/components/Mark.astro` - the header logo as one path, revealed by a mask whose stroke traces the loop and then the line
+- `brand/` - the logo masters (`logo.svg`, `logo-black.svg`) and the X avatar
+- `src/components/Eclipse.astro` - the moon in the hero and the 404 page: a lit circle cut by a shadow circle in a mask, so the background grid shows through the shadow, with the Moon haze gradient and grain when `haze` is set
+- `src/scripts/motion.ts` - Lenis smooth scrolling and the GSAP motion
+- `src/styles/global.css` - tokens, Geist font faces, the background grid on `body` and every component style
+- `vercel.json` - security headers, including the Content Security Policy, and cache rules
 
-## Design
+## Motion
 
-Extremely minimal: one narrow column of text, set in a single family, Geist Sans, with hierarchy made only by weight, size, color and tabular figures, black and white following the system light or dark mode. The project rows are blocks that turn light gray on hover, with a small arrow that moves. The content fades and rises in on load in 450 ms, which Tailwind's `motion-safe` turns off for people who prefer reduced motion.
+Two places, as the design guides ask: the page enters once on load (a mask stroke draws the header logo along the loop and then the line, and is removed when it ends; the shadow slides across the moon and the headline fades in), and the diagram arrows draw once when the diagram comes into view. The contact section has no logo. Everything else is still. Under `prefers-reduced-motion: reduce` neither Lenis nor GSAP starts and the page is static. Content hidden before the motion starts becomes visible after 2.5 s if the script never runs.
 
-## Performance
+## Security
 
-One HTML file of 4 KB with the compressed stylesheet inlined, one preloaded font of 29 KB and no JavaScript. A fallback face (`Geist Fallback`, Arial with Geist's metrics) keeps the swap from moving the text: the layout shift measured 0.0001.
+The CSP allows scripts only from the site itself (`script-src 'self'`), so Astro must keep bundling the script as a file in `/_astro/`. Inline styles are allowed for the code highlighting in blog posts. `vercel.json` also sends HSTS (two years, with subdomains) and `Cross-Origin-Opener-Policy: same-origin`.
 
-There is no Work section for now: the projects link straight to their repositories.
+## Accessibility
 
-## Content
-
-Every fact on the site comes from a public source: the GitHub profile and its README, each repository's README and `package.json`, and what the live sites show.
-
-## Deploy
-
-The Vercel project root must be the repository root. Vercel detects Astro, runs `npm run build` and serves `dist/`.
+There is no accessibility widget, on purpose: the site follows the system settings instead. `prefers-reduced-motion` stops all motion, `prefers-contrast: more` brightens secondary text and drops the grid, and `forced-colors` drops the grid and uses system colours. A skip link is the first focusable element and `main` takes focus from it.
