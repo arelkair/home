@@ -1,0 +1,29 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getPosts, formatDate } from "../../data/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Base path={`/blog/${post.id}`} title={post.data.title} description={post.data.description}>
+  <article class="post screen">
+    <header class="post-header">
+      <a class="back" href="/blog">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        Back to the blog
+      </a>
+      <h1 class="post-title">{post.data.title}</h1>
+      <time class="post-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

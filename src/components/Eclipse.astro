@@ -1,0 +1,46 @@
+---
+interface Props {
+  class?: string;
+  haze?: boolean;
+  id?: string;
+}
+
+const { class: className, haze = false, id = "eclipse" } = Astro.props;
+const gradient = `${id}-haze`;
+const grain = `${id}-grain`;
+const shade = `${id}-shade`;
+---
+
+<svg class:list={["eclipse", className]} viewBox="0 0 100 100" aria-hidden="true">
+  <defs>
+    <mask id={shade} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <rect width="100" height="100" fill="#fff" />
+      <circle class="eclipse-shadow" cx="42.027" cy="41.297" r="30.902" fill="#000" />
+    </mask>
+    {
+      haze && (
+        <>
+          <linearGradient id={gradient} x1="0" y1="19.098" x2="0" y2="80.902" gradientUnits="userSpaceOnUse">
+            <stop offset="0" style="stop-color: var(--haze-0)" />
+            <stop offset="0.25" style="stop-color: var(--haze-25)" />
+            <stop offset="0.5" style="stop-color: var(--haze-50)" />
+            <stop offset="0.75" style="stop-color: var(--haze-75)" />
+            <stop offset="1" style="stop-color: var(--haze-100)" />
+          </linearGradient>
+          <filter id={grain} x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="2" stitchTiles="stitch" result="noise" />
+            <feColorMatrix in="noise" type="saturate" values="0" result="mono" />
+            <feComponentTransfer in="mono" result="faint">
+              <feFuncA type="linear" slope="0.2" />
+            </feComponentTransfer>
+            <feBlend in="faint" in2="SourceGraphic" mode="overlay" result="grained" />
+            <feComposite in="grained" in2="SourceGraphic" operator="in" />
+          </filter>
+        </>
+      )
+    }
+  </defs>
+  <g mask={`url(#${shade})`}>
+    <circle class="eclipse-sun" cx="50" cy="50" r="30.902" style={haze ? `fill: url(#${gradient}); filter: url(#${grain})` : undefined} />
+  </g>
+</svg>
