@@ -1,14 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
-import Eclipse from "../components/Eclipse.astro";
 ---
 
 <Base path="/404" title="404" noindex>
-  <section class="hero" aria-labelledby="missing-title">
-    <div class="hero-copy">
-      <h1 class="hero-title" id="missing-title" data-reveal>This page does not exist.</h1>
-      <p class="actions" data-reveal><a class="button" href="/">Back to the home page</a></p>
-    </div>
-    <Eclipse class="hero-eclipse" haze />
-  </section>
+  <h1>404</h1>
+  <p>This page does not exist.</p>
+  <p><a href="/">Back to the home page</a></p>
 </Base>

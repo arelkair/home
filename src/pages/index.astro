@@ -1,106 +1,49 @@
 ---
 import Base from "../layouts/Base.astro";
-import Eclipse from "../components/Eclipse.astro";
 import { projects } from "../data/projects";
 import { links } from "../data/links";
 import { certifications, formatMonth } from "../data/certifications";
-
-const x = links.find((link) => link.label === "X")!;
-const github = links.find((link) => link.label === "GitHub")!;
-const recomp = projects[0];
-
-const steps = [
-  { name: "PowerPC machine code", note: "Wii Party as it ships on the disc" },
-  { name: "C++ source", note: "The game's code, translated statically" },
-  { name: "Native program", note: "Windows and Linux, with no emulator" },
-];
 ---
 
 <Base path="">
-  <section class="hero screen" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <h1 class="hero-title" id="hero-title" data-reveal>Reverse engineering, static recompilation, cybersecurity, robotics, 3D printing, retro consoles, vintage technology and more.</h1>
-      <p class="hero-line" data-reveal>Building complex projects from the ground up to learn how things work.</p>
-      <p class="actions" data-reveal>
-        <a class="button" href={x.href} target="_blank" rel="me noopener">Message me on X</a>
-        <a class="text-link" href={github.href} target="_blank" rel="me noopener">GitHub</a>
-      </p>
-    </div>
-    <Eclipse class="hero-eclipse" haze />
-  </section>
+  <h1>Arel Kair</h1>
 
-  <section class="now screen" aria-labelledby="now-title" data-moment="flow">
-    <h2 class="section-title" id="now-title">Recompiling Wii Party for PC.</h2>
-    <p class="section-line">From PowerPC into native C++ for Windows and Linux.</p>
-    <ol class="flow">
-      {
-        steps.map((step, i) => (
-          <>
-            {i > 0 && (
-              <li class="flow-link" aria-hidden="true" style={`--i:${i - 1}`}>
-                <svg viewBox="0 0 40 12"><path pathLength="1" d="M1 6H38M33 1.5 38 6 33 10.5" /></svg>
-              </li>
-            )}
-            <li class:list={["flow-node", { focal: i === steps.length - 1 }]}>
-              <span class="flow-name">{step.name}</span>
-              <span class="flow-note">{step.note}</span>
-            </li>
-          </>
-        ))
-      }
-    </ol>
-    <p><a class="text-link" href={recomp.href} target="_blank" rel="noopener">See the code on GitHub</a></p>
-  </section>
+  <p>Reverse engineering, static recompilation, cybersecurity, robotics, 3D printing, retro consoles, vintage technology and more.</p>
+  <p>Building complex projects from the ground up to learn how things work.</p>
 
-  <section class="work screen" id="work" aria-labelledby="work-title">
-    <h2 class="section-title" id="work-title">Work</h2>
-    <ul class="projects">
-      {
-        projects.map((project) => (
-          <li>
-            <a class="project" href={project.href} target="_blank" rel="noopener">
-              <span class="project-name" translate="no">{project.name}</span>
-              <span class="project-meta">
-                <span>{project.summary}</span>
-                <span class="project-stack">{project.stack}</span>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <h2>Work</h2>
+  <ul>
+    {
+      projects.map((project) => (
+        <li>
+          <a href={project.href} target="_blank" rel="noopener" translate="no">{project.name}</a>
+          <br />
+          {project.summary}
+        </li>
+      ))
+    }
+  </ul>
 
-  <section class="certifications screen" id="certifications" aria-labelledby="certifications-title">
-    <h2 class="section-title" id="certifications-title">Certifications</h2>
-    <ul class="projects">
-      {
-        certifications.map((cert) => (
-          <li>
-            <a class="project" href={cert.href} target="_blank" rel="noopener">
-              <span class="project-name">{cert.name}</span>
-              <span class="project-meta">
-                <span>
-                  {cert.issuer}, <time datetime={cert.issued.toISOString().slice(0, 10)}>{formatMonth(cert.issued)}</time>
-                </span>
-                <span class="project-stack">Verify on Credly</span>
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <h2>Certifications</h2>
+  <ul>
+    {
+      certifications.map((cert) => (
+        <li>
+          <a href={cert.href} target="_blank" rel="noopener">{cert.name}</a>
+          <br />
+          {cert.issuer}, <time datetime={cert.issued.toISOString().slice(0, 10)}>{formatMonth(cert.issued)}</time>.
+        </li>
+      ))
+    }
+  </ul>
 
-  <section class="contact screen" id="contact" aria-labelledby="contact-title">
-    <div class="contact-copy">
-      <h2 class="section-title" id="contact-title">Say hello.</h2>
-      <p class="section-line">The quickest way to reach me is a message on X. Everything I build lands on GitHub first.</p>
-      <ul class="links">
-        {links.map((link) => <li><a class="text-link" href={link.href} target="_blank" rel="me noopener">{link.label}</a></li>)}
-      </ul>
-      <p class="legal-name">Arel Kair is the name I publish under. My legal name is <span translate="no">Mateo Fresco Canicoba</span>.</p>
-      <p class="fine-links"><a class="text-link" href="/accessibility">Accessibility</a></p>
-    </div>
-  </section>
+  <h2>Contact</h2>
+  <p>The quickest way to reach me is a message on X. Everything I build lands on GitHub first.</p>
+  <ul>
+    {links.map((link) => <li><a href={link.href} target="_blank" rel="me noopener">{link.label}</a></li>)}
+  </ul>
+  <p class="dim">Arel Kair is the name I publish under. My legal name is <span translate="no">Mateo Fresco Canicoba</span>.</p>
+
+  <hr />
+  <p class="dim"><a href="/blog">Blog</a> <a href="/accessibility">Accessibility</a></p>
 </Base>

@@ -4,11 +4,10 @@ The personal site of Arel Kair: [arelkair.dev](https://arelkair.dev).
 
 ## Features
 
-- A home page with the topics, the Wii Party recompilation as a diagram, the projects and the contact links
+- A single home page with the topics, the projects, the certifications and the contact links, written like a plain-text README.md
 - A blog at `/blog`, written in Markdown
-- Black and white (`#111111` and `#F5F5F5`), set in Geist, with the Moon haze gradient on the moon
+- Pure black with grey text in Lucida Console, no images, no motion and no JavaScript
 - The logo: a loop, round outside and square inside, unrolled into a line, as a recompiler unrolls an emulator's loop. Masters in `brand/`
-- Motion with GSAP and smooth scrolling with Lenis, both off when the system asks for reduced motion
 
 ## Development
 

@@ -1,8 +1,6 @@
 ---
 import "../styles/global.css";
-import geist from "../assets/fonts/geist.woff2?url";
 import { links } from "../data/links";
-import Mark from "../components/Mark.astro";
 
 interface Props {
   path: string;
@@ -17,7 +15,6 @@ const pageTitle = title ? `${title}, Arel Kair` : "Arel Kair";
 const pageDescription = description ?? "Arel Kair works on computers and reverse engineering: a static recompilation of Wii Party for PC, plus Nivra and Pool.";
 const canonical = site + (path || "/");
 const isHome = path === "";
-const inBlog = path.startsWith("/blog");
 
 const person = {
   "@context": "https://schema.org",
@@ -39,7 +36,7 @@ const person = {
     <meta name="description" content={pageDescription} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#111111" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
@@ -49,26 +46,13 @@ const person = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg?v=11" type="image/svg+xml" />
     {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page">
-      <header class="site-header" data-reveal>
-        <a class="brand" href="/" aria-label="Arel Kair, home"><Mark class="brand-mark" /></a>
-        <nav class="nav" aria-label="Sections">
-          <a class="text-link" href="/blog" aria-current={inBlog ? "page" : undefined}>Blog</a>
-          <a class="text-link" href="/#contact">Contact</a>
-        </nav>
-      </header>
-      <main id="main" tabindex="-1">
-        <slot />
-      </main>
-    </div>
-    <script>
-      import "../scripts/motion";
-    </script>
+    <main id="main" class="file" tabindex="-1">
+      <slot />
+    </main>
   </body>
 </html>
