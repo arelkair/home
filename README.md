@@ -6,7 +6,7 @@ The personal site of Arel Kair: [arelkair.dev](https://arelkair.dev).
 
 - A single home page in the style of a design gallery: a hero, a filterable grid of the projects and certifications with screenshots of each live site, and the contact links
 - A blog at `/blog`, written in Markdown
-- White canvas, black ink and the Allo typeface, with no JavaScript, cookies or trackers
+- Light and dark themes that follow the system, with a toggle that remembers your choice; the Allo typeface; no cookies or trackers
 - The logo: a loop, round outside and square inside, unrolled into a line, as a recompiler unrolls an emulator's loop. Masters in `brand/`
 
 ## Development
