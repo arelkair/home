@@ -4,15 +4,18 @@ The personal site of Arel Kair (arelkair.dev), built with Astro as a static site
 
 ## Design
 
-Every page reads like a plain-text README.md from the 2000s: pure black, grey text in Lucida Console (Monaco, then Courier New, on other systems), one narrow column, no images, no motion and no JavaScript. The Markdown marks (`#`, `-`, `[text](url)`, `---`) are drawn by CSS pseudo-elements in `global.css`, with empty alt text so screen readers skip them. Link URLs are hidden below 40rem so lines stay short on phones.
+A light gallery in the spirit of Inspora: white canvas, pure black ink, grey secondary text, soft grey surfaces and black pills for the main actions. The type is Allo (`allo-font/friendly`, imported at the top of `global.css`), 650 to 700 for headings and 400 for text. The home page is a centred hero, a row of filter pills and a two-column grid of cards with real screenshots of the live sites. The filter is radio inputs plus `:has()` in CSS, so it needs no JavaScript; without `:has()` every card stays visible. Motion is a short fade when a card appears and a slight zoom on hover, both off with reduced motion.
 
 ## Files
 
-- `src/pages/index.astro` - the home page: intro, work, certifications, contact and the legal name
-- `src/pages/blog/index.astro`, `src/pages/blog/[slug].astro` - the blog list and the post page; post Markdown gets the same marks
+- `src/layouts/Base.astro` - head, JSON-LD, the sticky top bar and the footer
+- `src/pages/index.astro` - the home page: hero, filtered work grid (projects and certifications), contact and the legal name
+- `src/pages/blog/index.astro`, `src/pages/blog/[slug].astro` - the blog list and the post page; post Markdown is styled by `.prose`
 - `src/pages/accessibility.astro` - the accessibility statement; update its review date and text when keyboard, contrast or motion behaviour changes
 - `src/content.config.ts` - the `blog` collection, read from `src/content/blog/*.md`
-- `src/data/` - projects, certifications, links and the post helpers; a new certification is one entry in `certifications.ts`, linked to its Credly page
+- `src/data/` - projects (with their filter category), certifications, links and the post helpers; a new certification is one entry in `certifications.ts`, linked to its Credly page
+- `src/assets/shots/` - 1440x900 screenshots of each live site, turned into WebP by `astro:assets`; retake one when its site changes
+- `public/icons/` - each project's own favicon, shown on its card
 - `src/styles/global.css` - the tokens and every style
 - `brand/` - the logo masters (`logo.svg`, `logo-black.svg`) and the X avatar
 - `vercel.json` - security headers, including the Content Security Policy, and cache rules
@@ -23,4 +26,4 @@ The site ships no scripts; the JSON-LD block on the home page is data and is not
 
 ## Accessibility
 
-There is no accessibility widget, on purpose: the site follows the system settings instead. `prefers-contrast: more` brightens the secondary text and the Markdown marks, and `forced-colors` uses system colours. A skip link is the first focusable element and `main` takes focus from it.
+There is no accessibility widget, on purpose: the site follows the system settings instead. `prefers-contrast: more` darkens the secondary text and dividers, and `forced-colors` uses system colours. A skip link is the first focusable element and `main` takes focus from it.

@@ -4,9 +4,9 @@ The personal site of Arel Kair: [arelkair.dev](https://arelkair.dev).
 
 ## Features
 
-- A single home page with the topics, the projects, the certifications and the contact links, written like a plain-text README.md
+- A single home page in the style of a design gallery: a hero, a filterable grid of the projects and certifications with screenshots of each live site, and the contact links
 - A blog at `/blog`, written in Markdown
-- Pure black with grey text in Lucida Console, no images, no motion and no JavaScript
+- White canvas, black ink and the Allo typeface, with no JavaScript, cookies or trackers
 - The logo: a loop, round outside and square inside, unrolled into a line, as a recompiler unrolls an emulator's loop. Masters in `brand/`
 
 ## Development
