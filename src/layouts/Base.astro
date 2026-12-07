@@ -15,6 +15,13 @@ const pageTitle = title ? `${title}, Arel Kair` : "Arel Kair";
 const pageDescription = description ?? "Arel Kair works on computers and reverse engineering: a static recompilation of Wii Party for PC, plus Nivra and Pool.";
 const canonical = site + (path || "/");
 const isHome = path === "";
+const x = links.find((link) => link.label === "X")!;
+
+const nav = [
+  { href: "/#work", label: "Work" },
+  { href: "/blog", label: "Blog" },
+  { href: "/#contact", label: "Contact" },
+];
 
 const person = {
   "@context": "https://schema.org",
@@ -35,8 +42,8 @@ const person = {
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
@@ -51,8 +58,36 @@ const person = {
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <main id="main" class="file" tabindex="-1">
+    <header class="bar">
+      <div class="bar-inner">
+        <a class="brand" href="/" aria-label="Arel Kair, home">
+          <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true"><path d="M226.00 163.69L99.81 163.69A11.42 11.42 0 0 1 88.40 152.27L88.40 103.73A11.42 11.42 0 0 1 99.81 92.31L148.35 92.31A11.42 11.42 0 0 1 159.77 103.73L159.77 128.00L218.16 128.00A94.08 94.08 0 1 0 124.08 222.08L226.00 222.08Z" /></svg>
+          <span class="brand-name">Arel Kair</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={(item.href === "/blog" && path.startsWith("/blog")) ? "page" : undefined}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <a class="pill pill-ink bar-action" href={x.href} target="_blank" rel="me noopener">Message me</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
+    <footer class="foot">
+      <div class="foot-inner">
+        <p class="foot-note">No cookies, no trackers and no scripts.</p>
+        <ul class="foot-links">
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/accessibility">Accessibility</a></li>
+          <li><a href="https://github.com/arelkair" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

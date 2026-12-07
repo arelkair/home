@@ -1,49 +1,101 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import { projects } from "../data/projects";
-import { links } from "../data/links";
+import { projects, categories } from "../data/projects";
 import { certifications, formatMonth } from "../data/certifications";
+import { links } from "../data/links";
+
+const x = links.find((link) => link.label === "X")!;
+const github = links.find((link) => link.label === "GitHub")!;
+const host = (url: string) => new URL(url).host;
 ---
 
 <Base path="">
-  <h1>Arel Kair</h1>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">Arel Kair</h1>
+    <p class="hero-lede">Reverse engineering, static recompilation, cybersecurity, robotics, 3D printing, retro consoles, vintage technology and more.</p>
+    <p class="hero-sub">Building complex projects from the ground up to learn how things work.</p>
+    <div class="hero-actions">
+      <a class="pill pill-ink pill-lg" href={x.href} target="_blank" rel="me noopener">Message me on X</a>
+      <a class="pill pill-soft pill-lg" href={github.href} target="_blank" rel="me noopener">See my GitHub</a>
+    </div>
+  </section>
 
-  <p>Reverse engineering, static recompilation, cybersecurity, robotics, 3D printing, retro consoles, vintage technology and more.</p>
-  <p>Building complex projects from the ground up to learn how things work.</p>
+  <section class="work" id="work" aria-labelledby="work-title">
+    <h2 id="work-title" class="visually-hidden">Work</h2>
+    <fieldset class="filters">
+      <legend class="visually-hidden">Show</legend>
+      {categories.map((category, index) => (
+        <label class="pill pill-filter">
+          <input type="radio" name="filter" value={category.id} checked={index === 0} />
+          {category.label}
+        </label>
+      ))}
+    </fieldset>
 
-  <h2>Work</h2>
-  <ul>
-    {
-      projects.map((project) => (
-        <li>
-          <a href={project.href} target="_blank" rel="noopener" translate="no">{project.name}</a>
-          <br />
-          {project.summary}
+    <ul class="grid" role="list">
+      {projects.map((project, index) => (
+        <li class="card" data-category={project.category}>
+          <a class="shot" href={project.site} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <Image
+              src={project.shot}
+              alt=""
+              widths={[640, 960, 1440]}
+              sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 46vw, 92vw"
+              loading={index < 2 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : undefined}
+            />
+          </a>
+          <div class="card-body">
+            <img class="card-icon" src={project.icon} alt="" width="40" height="40" />
+            <div class="card-text">
+              <h3 class="card-title">
+                <a href={project.site} target="_blank" rel="noopener">{project.name}</a>
+              </h3>
+              <p class="card-desc">{project.tagline}</p>
+            </div>
+          </div>
+          <p class="card-links">
+            <a class="pill pill-soft" href={project.site} target="_blank" rel="noopener">{host(project.site)}</a>
+            <a class="pill pill-line" href={project.source} target="_blank" rel="noopener">Source code</a>
+          </p>
         </li>
-      ))
-    }
-  </ul>
-
-  <h2>Certifications</h2>
-  <ul>
-    {
-      certifications.map((cert) => (
-        <li>
-          <a href={cert.href} target="_blank" rel="noopener">{cert.name}</a>
-          <br />
-          {cert.issuer}, <time datetime={cert.issued.toISOString().slice(0, 10)}>{formatMonth(cert.issued)}</time>.
+      ))}
+      {certifications.map((cert) => (
+        <li class="card" data-category="certs">
+          <a class="shot shot-cert" href={cert.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <span class="cert-name">{cert.name}</span>
+            <span class="cert-issuer">{cert.issuer}</span>
+          </a>
+          <div class="card-body">
+            <span class="card-icon card-icon-cert" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.3v6.1c0 4.6 3.1 8.6 7.5 10.1 4.4-1.5 7.5-5.5 7.5-10.1V5.3L12 2.5Zm-1.2 13.1-3.4-3.4 1.4-1.4 2 2 4.7-4.7 1.4 1.4-6.1 6.1Z" /></svg>
+            </span>
+            <div class="card-text">
+              <h3 class="card-title">
+                <a href={cert.href} target="_blank" rel="noopener">{cert.name}</a>
+              </h3>
+              <p class="card-desc">{cert.issuer}, <time datetime={cert.issued.toISOString().slice(0, 10)}>{formatMonth(cert.issued)}</time></p>
+            </div>
+          </div>
+          <p class="card-links">
+            <a class="pill pill-soft" href={cert.href} target="_blank" rel="noopener">Verify on Credly</a>
+          </p>
         </li>
-      ))
-    }
-  </ul>
+      ))}
+    </ul>
+  </section>
 
-  <h2>Contact</h2>
-  <p>The quickest way to reach me is a message on X. Everything I build lands on GitHub first.</p>
-  <ul>
-    {links.map((link) => <li><a href={link.href} target="_blank" rel="me noopener">{link.label}</a></li>)}
-  </ul>
-  <p class="dim">Arel Kair is the name I publish under. My legal name is <span translate="no">Mateo Fresco Canicoba</span>.</p>
-
-  <hr />
-  <p class="dim"><a href="/blog">Blog</a> <a href="/accessibility">Accessibility</a></p>
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Get in touch</h2>
+    <p class="contact-lede">The quickest way to reach me is a message on X. Everything I build lands on GitHub first.</p>
+    <ul class="contact-links" role="list">
+      {links.map((link) => (
+        <li>
+          <a class={link.label === "X" ? "pill pill-ink pill-lg" : "pill pill-soft pill-lg"} href={link.href} target="_blank" rel="me noopener">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+    <p class="contact-legal">Arel Kair is the name I publish under. My legal name is <span translate="no">Mateo Fresco Canicoba</span>.</p>
+  </section>
 </Base>
