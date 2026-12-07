@@ -1,16 +1,16 @@
 @import "allo-font/friendly";
 
 :root {
-  --paper: #ffffff;
-  --ink: #000000;
-  --ink-hover: #2b2b2e;
-  --muted: #6b6b70;
-  --surface: #f2f2f4;
-  --surface-hover: #e7e7ea;
-  --line: #e4e4e7;
-  --on-ink: #ffffff;
-  --glass: rgb(255 255 255 / 0.86);
-  --frame-edge: rgb(0 0 0 / 0.06);
+  --paper: light-dark(#ffffff, #000000);
+  --ink: light-dark(#000000, #ffffff);
+  --ink-hover: light-dark(#2b2b2e, #d6d6da);
+  --muted: light-dark(#6b6b70, #a1a1a6);
+  --surface: light-dark(#f2f2f4, #161618);
+  --surface-hover: light-dark(#e7e7ea, #232326);
+  --line: light-dark(#e4e4e7, #2a2a2e);
+  --on-ink: light-dark(#ffffff, #000000);
+  --glass: light-dark(rgb(255 255 255 / 0.86), rgb(0 0 0 / 0.72));
+  --frame-edge: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
   --font: "Allo", system-ui, sans-serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -35,7 +35,15 @@
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --bar-height: 4rem;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -270,8 +278,62 @@ main {
   background: var(--surface);
 }
 
-.bar-action {
+.bar-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   justify-self: end;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), transform 120ms var(--ease);
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
 }
 
 .hero {
@@ -444,6 +506,9 @@ main {
 
 .card-icon {
   flex: none;
+  background: var(--surface);
+  outline: 1px solid var(--frame-edge);
+  outline-offset: -1px;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-icon);
@@ -745,7 +810,7 @@ main {
 
 @media (max-width: 40rem) {
   .bar-inner {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto 1fr auto;
   }
 
   .nav ul {
@@ -756,7 +821,7 @@ main {
     padding: 0 var(--space-3);
   }
 
-  .bar-action {
+  .bar-end .bar-action {
     display: none;
   }
 
@@ -797,8 +862,8 @@ main {
 
 @media (prefers-contrast: more) {
   :root {
-    --muted: #3d3d42;
-    --line: #8a8a90;
+    --muted: light-dark(#3d3d42, #c8c8cc);
+    --line: light-dark(#8a8a90, #6a6a70);
   }
 }
 
@@ -816,6 +881,7 @@ main {
   }
 
   .brand-mark,
+  .theme-toggle svg,
   .card-icon-cert svg {
     fill: CanvasText;
   }

@@ -42,8 +42,10 @@ const person = {
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <script is:inline src="/theme.js?v=1"></script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
@@ -73,7 +75,13 @@ const person = {
             ))}
           </ul>
         </nav>
-        <a class="pill pill-ink bar-action" href={x.href} target="_blank" rel="me noopener">Message me</a>
+        <div class="bar-end">
+          <button class="theme-toggle" type="button" aria-label="Switch theme" hidden>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.03 15.36a.75.75 0 0 0-.96-.47A7.5 7.5 0 0 1 9.11 4.93a.75.75 0 0 0-.94-.96 9 9 0 1 0 11.86 11.39Z" /></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm10-7a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm13.07-7.07a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.05 16.95a1 1 0 0 1 0 1.41l-.7.71a1 1 0 0 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0Zm11.02 2.12a1 1 0 0 1-1.41 0l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71a1 1 0 0 1 0 1.41ZM7.05 7.05a1 1 0 0 1-1.41 0l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71a1 1 0 0 1 0 1.41Z" /></svg>
+          </button>
+          <a class="pill pill-ink bar-action" href={x.href} target="_blank" rel="me noopener">Message me</a>
+        </div>
       </div>
     </header>
     <main id="main" tabindex="-1">
@@ -81,7 +89,7 @@ const person = {
     </main>
     <footer class="foot">
       <div class="foot-inner">
-        <p class="foot-note">No cookies, no trackers and no scripts.</p>
+        <p class="foot-note">No cookies and no trackers.</p>
         <ul class="foot-links">
           <li><a href="/blog">Blog</a></li>
           <li><a href="/accessibility">Accessibility</a></li>

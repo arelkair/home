@@ -6,6 +6,8 @@ The personal site of Arel Kair (arelkair.dev), built with Astro as a static site
 
 A light gallery in the spirit of Inspora: white canvas, pure black ink, grey secondary text, soft grey surfaces and black pills for the main actions. The type is Allo (`allo-font/friendly`, imported at the top of `global.css`), 650 to 700 for headings and 400 for text. The home page is a centred hero, a row of filter pills and a two-column grid of cards with real screenshots of the live sites. The filter is radio inputs plus `:has()` in CSS, so it needs no JavaScript; without `:has()` every card stays visible. Motion is a short fade when a card appears and a slight zoom on hover, both off with reduced motion.
 
+Every colour token uses `light-dark()`, so the site follows the system theme. `public/theme.js`, loaded in the head, applies a saved choice (`localStorage` key `theme`) as `data-theme` on `html` before the first paint, shows the toggle in the top bar and saves each switch. Without the script the toggle stays hidden and the system theme applies.
+
 ## Files
 
 - `src/layouts/Base.astro` - head, JSON-LD, the sticky top bar and the footer
@@ -22,7 +24,7 @@ A light gallery in the spirit of Inspora: white canvas, pure black ink, grey sec
 
 ## Security
 
-The site ships no scripts; the JSON-LD block on the home page is data and is not executed. The CSP still allows `script-src 'self'` and inline styles, which the code highlighting in blog posts needs. `vercel.json` also sends HSTS (two years, with subdomains) and `Cross-Origin-Opener-Policy: same-origin`.
+The only script is `public/theme.js`, served from the site itself; the JSON-LD block on the home page is data and is not executed. The CSP still allows `script-src 'self'` and inline styles, which the code highlighting in blog posts needs. `vercel.json` also sends HSTS (two years, with subdomains) and `Cross-Origin-Opener-Policy: same-origin`.
 
 ## Accessibility
 
