@@ -4,7 +4,7 @@ The portfolio of Arel Kair (arelkair.dev), built with Astro as a fully static si
 
 ## Structure
 
-- `src/pages/index.astro` - Home: a short intro, then the main projects, each a block that links to its website (Wii Party Recomp, which has none, links to its repository)
+- `src/pages/index.astro` - Home: a short intro, then Wii Party Recomp, a block that links to wiipartyrecomp.arelkair.dev
 - `src/pages/blog/index.astro` - Blog list at `/blog`, newest first, with a back link and an empty state
 - `src/pages/blog/[slug].astro` - One page per post, with a link back to the blog
 - `src/content/blog/*.md` - Posts in Markdown (title, description, date, draft); files starting with `_` are never published
@@ -18,13 +18,13 @@ The portfolio of Arel Kair (arelkair.dev), built with Astro as a fully static si
 - `src/i18n/en.json` - Case study text; `src/i18n/index.ts` looks strings up by key
 - `src/styles/global.css` - Single short stylesheet, which sets the text in Allo (imported from the `allo-font` package, roundness fixed at 50)
 - `public/allo-OFL.txt` - Allo's SIL Open Font License, shipped with the font files
-- `src/assets/work/` - Screenshots used on the case studies, optimized to WebP at build time by `astro:assets`
+- `src/assets/work/` - The Wii Party Recomp icon, optimized to WebP at build time by `astro:assets`
 - `public/` - Favicon (an italic "a", SVG only), social image and robots.txt
 - `vercel.json` - Deploy configuration: Astro framework, clean URLs, security headers (the CSP allows no scripts except the inline speculation rules that prefetch links on hover) and a one-year cache on `/_astro/*`
 
 ## Design
 
-Extremely minimal: one narrow column of text, set only in Allo, black and white following the system light or dark mode. Project and section names are in italic (Allo's drawn oblique). The home page has no images; case studies show their screenshots in grayscale. Project and post rows are blocks that turn light gray on hover. On every page load the name stays still while the tagline, the Blog link and the content fade and rise in; with reduced motion this becomes a plain fade.
+Extremely minimal: one narrow column of text, set only in Allo, black and white following the system light or dark mode. Project and section names are in italic (Allo's drawn oblique). The home page has no images; the case study shows the project icon. Project and post rows are blocks that turn light gray on hover. On every page load the name stays still while the tagline, the Blog link and the content fade and rise in; with reduced motion this becomes a plain fade.
 
 ## Content
 

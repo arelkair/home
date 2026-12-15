@@ -1,7 +1,6 @@
 import type { ImageMetadata } from "astro";
 import type { Key } from "../i18n";
 import wiiIcon from "../assets/work/wiiparty-icon.png";
-import pool from "../assets/work/pool.jpg";
 
 export type Block =
   | { p: Key }
@@ -32,7 +31,7 @@ export const projects: Project[] = [
   {
     slug: "wii-party-recomp",
     name: "Wii Party Recomp",
-    href: "https://github.com/arelkair/wiiparty-recomp",
+    href: "https://wiipartyrecomp.arelkair.dev",
     short: "Static recompilation of Wii Party for native PC.",
     detail: "In development, about 93% complete.",
     status: "statusDev",
@@ -41,6 +40,7 @@ export const projects: Project[] = [
     lead: "wiiLead",
     stack: ["C++", "Python", "Direct3D 11", "OpenGL", "SDL3"],
     links: [
+      ["linkOpen", "https://wiipartyrecomp.arelkair.dev"],
       ["linkSource", "https://github.com/arelkair/wiiparty-recomp"],
       ["linkDownload", "https://github.com/arelkair/wiiparty-recomp/releases"],
     ],
@@ -80,49 +80,6 @@ export const projects: Project[] = [
       },
       { title: "wiiCopyTitle", blocks: [{ p: "wiiCopy1" }] },
       { title: "wiiNextTitle", blocks: [{ p: "wiiNext1" }, { p: "wiiNext2" }] },
-    ],
-  },
-  {
-    slug: "pool",
-    name: "Pool",
-    href: "https://pool.arelkair.dev",
-    short: "2D 8-ball pool with online peer-to-peer matches.",
-    detail: "Custom physics engine, rendered with PixiJS.",
-    status: "statusLive",
-    since: "monthJun",
-    summary: "poolSummary",
-    lead: "poolLead",
-    stack: ["JavaScript", "PixiJS", "PeerJS", "Vite"],
-    links: [
-      ["linkPlay", "https://pool.arelkair.dev/"],
-      ["linkSource", "https://github.com/arelkair/pool"],
-    ],
-    cover: { src: pool, alt: "poolAlt" },
-    facts: [
-      ["factLanguages", "langsPool"],
-      ["factLicense", "MIT"],
-    ],
-    sections: [
-      { title: "poolModesTitle", blocks: [{ p: "poolModes1" }, { p: "poolModes2" }] },
-      { title: "poolNetTitle", blocks: [{ p: "poolNet1" }] },
-      {
-        title: "poolCodeTitle",
-        blocks: [
-          { p: "poolCode1" },
-          {
-            files: [
-              ["src/physics.js", "fPhysics"],
-              ["src/scene.js", "fScene"],
-              ["src/net.js", "fNet"],
-              ["src/main.js", "fMain"],
-              ["src/ui.js", "fUi"],
-              ["src/audio.js", "fAudio"],
-              ["src/i18n.js", "fI18n"],
-              ["src/config.js", "fConfig"],
-            ],
-          },
-        ],
-      },
     ],
   },
 ];

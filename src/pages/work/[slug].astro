@@ -114,7 +114,11 @@ const facts: [string, string][] = [
     ))
   }
 
-  <nav class="next" aria-label={t("nextProject")}>
-    {t("nextProject")}: <a href={`/work/${next.slug}`}>{next.name}</a>
-  </nav>
+  {
+    next.slug !== project.slug && (
+      <nav class="next" aria-label={t("nextProject")}>
+        {t("nextProject")}: <a href={`/work/${next.slug}`}>{next.name}</a>
+      </nav>
+    )
+  }
 </Base>
