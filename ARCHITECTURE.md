@@ -1,31 +1,35 @@
-# Architecture
+# Personal Site
 
-The personal site of Arel Kair (arelkair.dev), built with Astro as a static site and deployed on Vercel from `main`.
+The portfolio of Arel Kair (arelkair.dev), built with Astro as a fully static site. The browser receives HTML with the stylesheet inlined, fonts and images; the only script is the inline speculation rules block.
+
+## Structure
+
+- `src/pages/index.astro` - Home: a short intro, then the main projects, each a block that links to its website (Wii Party Recomp, which has none, links to its repository)
+- `src/pages/blog/index.astro` - Blog list at `/blog`, newest first, with a back link and an empty state
+- `src/pages/blog/[slug].astro` - One page per post, with a link back to the blog
+- `src/content/blog/*.md` - Posts in Markdown (title, description, date, draft); files starting with `_` are never published
+- `src/content.config.ts` - Blog collection schema
+- `src/data/blog.ts` - Published posts sorted by date, and date formatting
+- `src/pages/work/index.astro` - Project index at `/work`
+- `src/pages/work/[slug].astro` - One case study template for every project
+- `src/pages/404.astro` - Not found page
+- `src/layouts/Base.astro` - Document head and the header (name, tagline, Work and Blog links)
+- `src/data/projects.ts` - Every project: status, stack, links, facts, progress and the blocks of its case study. 
+- `src/i18n/en.json` - Case study text; `src/i18n/index.ts` looks strings up by key
+- `src/styles/global.css` - Single short stylesheet, which sets the text in Allo (imported from the `allo-font` package, roundness fixed at 50)
+- `public/allo-OFL.txt` - Allo's SIL Open Font License, shipped with the font files
+- `src/assets/work/` - Screenshots used on the case studies, optimized to WebP at build time by `astro:assets`
+- `public/` - Favicon (an italic "a", SVG only), social image and robots.txt
+- `vercel.json` - Deploy configuration: Astro framework, clean URLs, security headers (the CSP allows no scripts except the inline speculation rules that prefetch links on hover) and a one-year cache on `/_astro/*`
 
 ## Design
 
-A light gallery in the spirit of Inspora: near-white canvas, near-black ink (never pure black or white), grey secondary text, soft grey surfaces and black pills for the main actions. The type is Allo (`allo-font/friendly`, imported at the top of `global.css`), 650 to 700 for headings and 400 for text. The home page is a centred hero, a row of filter pills and a two-column grid of cards with real screenshots of the live sites. The filter is radio inputs plus `:has()` in CSS, so it needs no JavaScript; without `:has()` every card stays visible. Motion is a short fade when a card appears and a slight zoom on hover, both off with reduced motion.
+Extremely minimal: one narrow column of text, set only in Allo, black and white following the system light or dark mode. Project and section names are in italic (Allo's drawn oblique). The home page has no images; case studies show their screenshots in grayscale. Project and post rows are blocks that turn light gray on hover. On every page load the name stays still while the tagline, the Blog link and the content fade and rise in; with reduced motion this becomes a plain fade.
 
-Every colour token uses `light-dark()`, so the site follows the system theme. `public/theme.js`, loaded in the head, applies a saved choice (`localStorage` key `theme`) as `data-theme` on `html` before the first paint, shows the toggle in the top bar and saves each switch. Without the script the toggle stays hidden and the system theme applies.
+## Content
 
-## Files
+Every fact on the site comes from a public source: the GitHub profile and its README, each repository's README and `package.json`, and what the live sites show. Wii Party Recomp uses its own icon and progress estimates instead of game screenshots, which would be Nintendo's content.
 
-- `src/layouts/Base.astro` - head, JSON-LD, the sticky top bar and the footer
-- `src/pages/index.astro` - the home page: hero, filtered work grid (projects and certifications), contact and the legal name
-- `src/pages/blog/index.astro`, `src/pages/blog/[slug].astro` - the blog list and the post page; post Markdown is styled by `.prose`
-- `src/pages/accessibility.astro` - the accessibility statement; update its review date and text when keyboard, contrast or motion behaviour changes
-- `src/content.config.ts` - the `blog` collection, read from `src/content/blog/*.md`
-- `src/data/` - projects (with their filter category), certifications, links and the post helpers; a new certification is one entry in `certifications.ts`, linked to its Credly page
-- `src/assets/shots/` - 1440x900 screenshots of each live site, turned into WebP by `astro:assets`; retake one when its site changes
-- `public/icons/` - each project's own favicon, shown on its card
-- `src/styles/global.css` - the tokens and every style
-- `brand/` - the logo masters (`logo.svg`, `logo-black.svg`) and the X avatar
-- `vercel.json` - security headers, including the Content Security Policy, and cache rules
+## Deploy
 
-## Security
-
-The only script is `public/theme.js`, served from the site itself; the JSON-LD block on the home page is data and is not executed. The CSP still allows `script-src 'self'` and inline styles, which the code highlighting in blog posts needs. `vercel.json` also sends HSTS (two years, with subdomains) and `Cross-Origin-Opener-Policy: same-origin`.
-
-## Accessibility
-
-There is no accessibility widget, on purpose: the site follows the system settings instead. `prefers-contrast: more` darkens the secondary text and dividers, and `forced-colors` uses system colours. A skip link is the first focusable element and `main` takes focus from it.
+The Vercel project root must be the repository root (it used to be `src/`). Vercel detects Astro, runs `npm run build` and serves `dist/`.
