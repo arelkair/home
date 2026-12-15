@@ -1,34 +1,26 @@
 ---
 import "../styles/global.css";
-import { links } from "../data/links";
+import "allo-font/allo-friendly.css";
+import { t } from "../i18n";
+import alloLatin from "allo-font/fonts/webfonts/AlloVariableFriendly.woff2?url";
 
 interface Props {
   path: string;
   title?: string;
   description?: string;
-  noindex?: boolean;
 }
 
-const { path, title, description, noindex = false } = Astro.props;
+const { path, title, description } = Astro.props;
 const site = Astro.site!.origin;
 const pageTitle = title ? `${title}, Arel Kair` : "Arel Kair";
-const pageDescription = description ?? "Arel Kair works on computers and reverse engineering: a static recompilation of Wii Party for PC, plus Nivra and Pool.";
+const pageDescription = description ?? t("metaDescription");
 const canonical = site + (path || "/");
-const isHome = path === "";
-const x = links.find((link) => link.label === "X")!;
-
-const nav = [
-  { href: "/#work", label: "Work" },
-  { href: "/blog", label: "Blog" },
-  { href: "/#contact", label: "Contact" },
-];
-
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Arel Kair",
   url: `${site}/`,
-  sameAs: links.map((link) => link.href),
+  sameAs: ["https://github.com/arelkair", "https://x.com/arelkair", "https://www.youtube.com/@arelkair", "https://www.tiktok.com/@arelkair"],
   address: { "@type": "PostalAddress", addressCountry: "ES" },
 };
 ---
@@ -40,61 +32,37 @@ const person = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="canonical" href={canonical} />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f9f9fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
-    <script is:inline src="/theme.js?v=1"></script>
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f0f" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site}/og.png?v=3`} />
+    <meta property="og:image" content={`${site}/og.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg?v=11" type="image/svg+xml" />
-    {isHome && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <link rel="preload" href={alloLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml" />
+    <script type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] })} />
+    {path === "" && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="bar">
-      <div class="bar-inner">
-        <a class="brand" href="/" aria-label="Arel Kair, home">
-          <svg class="brand-mark" viewBox="0 0 256 256" aria-hidden="true"><path d="M226.00 163.69L99.81 163.69A11.42 11.42 0 0 1 88.40 152.27L88.40 103.73A11.42 11.42 0 0 1 99.81 92.31L148.35 92.31A11.42 11.42 0 0 1 159.77 103.73L159.77 128.00L218.16 128.00A94.08 94.08 0 1 0 124.08 222.08L226.00 222.08Z" /></svg>
-          <span class="brand-name">Arel Kair</span>
-        </a>
-        <nav class="nav" aria-label="Main">
-          <ul>
-            {nav.map((item) => (
-              <li>
-                <a href={item.href} aria-current={(item.href === "/blog" && path.startsWith("/blog")) ? "page" : undefined}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div class="bar-end">
-          <button class="theme-toggle" type="button" aria-label="Switch theme" hidden>
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.03 15.36a.75.75 0 0 0-.96-.47A7.5 7.5 0 0 1 9.11 4.93a.75.75 0 0 0-.94-.96 9 9 0 1 0 11.86 11.39Z" /></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-15a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1Zm10-7a1 1 0 0 1-1 1h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1ZM5 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h1a1 1 0 0 1 1 1Zm13.07-7.07a1 1 0 0 1 0 1.41l-.7.71a1 1 0 1 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0ZM7.05 16.95a1 1 0 0 1 0 1.41l-.7.71a1 1 0 0 1-1.42-1.42l.71-.7a1 1 0 0 1 1.41 0Zm11.02 2.12a1 1 0 0 1-1.41 0l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71a1 1 0 0 1 0 1.41ZM7.05 7.05a1 1 0 0 1-1.41 0l-.71-.7a1 1 0 0 1 1.42-1.42l.7.71a1 1 0 0 1 0 1.41Z" /></svg>
-          </button>
-          <a class="pill pill-ink bar-action" href={x.href} target="_blank" rel="me noopener">Message me</a>
-        </div>
+    <header class="masthead">
+      <div>
+        <a class="name" href="/">Arel Kair</a>
+        <p class="tagline">Computers <span>&amp;</span> Reverse Engineering</p>
       </div>
+      <nav aria-label="Sections">
+        <a href="/work" aria-current={path.startsWith("/work") ? "page" : undefined}>Work</a>
+        <a href="/blog" aria-current={path.startsWith("/blog") ? "page" : undefined}>Blog</a>
+      </nav>
     </header>
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
-    <footer class="foot">
-      <div class="foot-inner">
-        <p class="foot-note">No cookies and no trackers.</p>
-        <ul class="foot-links">
-          <li><a href="/blog">Blog</a></li>
-          <li><a href="/accessibility">Accessibility</a></li>
-          <li><a href="https://github.com/arelkair" target="_blank" rel="noopener">GitHub</a></li>
-        </ul>
-      </div>
-    </footer>
   </body>
 </html>

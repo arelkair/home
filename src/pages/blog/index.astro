@@ -1,33 +1,31 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { getPosts, formatDate } from "../../data/posts";
+import { formatDate, getPosts } from "../../data/blog";
 
 const posts = await getPosts();
 ---
 
-<Base path="/blog" title="Blog" description="Writing by Arel Kair.">
-  <section class="page">
-    <h1>Blog</h1>
-    <p class="page-meta">Writing by Arel Kair.</p>
-    {
-      posts.length === 0 ? (
-        <div class="empty">
-          <p>No posts yet.</p>
-          <p>The first one will show up here when it is published.</p>
-        </div>
-      ) : (
-        <ul class="posts" role="list">
-          {posts.map((post) => (
-            <li>
-              <a href={`/blog/${post.id}`}>
-                <span class="post-title">{post.data.title}</span>
-                <time class="post-meta" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-                {post.data.description && <span class="post-meta">{post.data.description}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-  </section>
+<Base path="/blog" title="Blog" description="Notes by Arel Kair on computers and reverse engineering.">
+  <a class="back" href="/"><span aria-hidden="true">←</span> Back</a>
+  {
+    posts.length ? (
+      <ul class="rows">
+        {posts.map((post) => (
+          <li>
+            <a class="row" href={`/blog/${post.id}`}>
+              <span class="row-title">{post.data.title}</span>
+              <span class="row-text">
+                <span>{post.data.description}</span>
+                <time class="row-detail" datetime={post.data.date.toISOString()}>
+                  {formatDate(post.data.date)}
+                </time>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="empty">No posts yet.</p>
+    )
+  }
 </Base>
