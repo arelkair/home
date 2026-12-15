@@ -1,7 +1,7 @@
 # Home
 The portfolio of Arel Kair: [arelkair.dev](https://arelkair.dev).
 ## Features
-- Home page listing Wii Party Recomp and Pool linking to their websites
+- Home page listing Wii Party Recomp, linking to its website
 - A blog at arelkair.dev/blog, written in Markdown
 - A single column of text in black and white, set in Allo
 - Built with Astro, with no JavaScript sent to the browser
