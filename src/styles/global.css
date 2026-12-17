@@ -515,6 +515,12 @@ figure.portrait {
   color: var(--muted);
 }
 
+.foot .legal {
+  margin: var(--s3) 0 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
 .foot a {
   text-decoration-color: transparent;
 }

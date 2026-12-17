@@ -39,6 +39,7 @@ const profiles: Record<string, string> = {
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="author" content={person.alternateName} />
     <link rel="canonical" href={canonical} />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
@@ -75,6 +76,7 @@ const profiles: Record<string, string> = {
       <nav aria-label="Profiles">
         {person.sameAs.map((href) => <a href={href} target="_blank" rel="noopener">{profiles[href]}</a>)}
       </nav>
+      <p class="legal">&copy; 2026 {person.alternateName}</p>
     </footer>
   </body>
 </html>
