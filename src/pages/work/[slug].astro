@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
+import Arrow from "../../components/Arrow.astro";
 import { t } from "../../i18n";
 import { overallProgress, projects, type Project } from "../../data/projects";
 
@@ -21,7 +22,7 @@ const facts: [string, string][] = [
 ---
 
 <Base path={`/work/${project.slug}`} title={project.name} description={t(project.lead)}>
-  <a class="back" href="/work"><span aria-hidden="true">←</span> {t("backWork")}</a>
+  <a class="back" href="/work"><Arrow dir="back" /> {t("backWork")}</a>
   <header>
     <h1>{project.name}</h1>
     <p>{t(project.lead)}</p>

@@ -24,6 +24,12 @@ const person = {
   sameAs: ["https://github.com/arelkair", "https://x.com/arelkair", "https://www.youtube.com/@arelkair", "https://www.tiktok.com/@arelkair"],
   address: { "@type": "PostalAddress", addressCountry: "ES" },
 };
+const profiles: Record<string, string> = {
+  "https://github.com/arelkair": "GitHub",
+  "https://x.com/arelkair": "X",
+  "https://www.youtube.com/@arelkair": "YouTube",
+  "https://www.tiktok.com/@arelkair": "TikTok",
+};
 ---
 
 <!doctype html>
@@ -65,5 +71,10 @@ const person = {
     <main id="main">
       <slot />
     </main>
+    <footer class="foot">
+      <nav aria-label="Profiles">
+        {person.sameAs.map((href) => <a href={href} target="_blank" rel="noopener">{profiles[href]}</a>)}
+      </nav>
+    </footer>
   </body>
 </html>

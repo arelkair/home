@@ -1,12 +1,13 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
+import Arrow from "../../components/Arrow.astro";
 import { t } from "../../i18n";
 import { projects } from "../../data/projects";
 ---
 
 <Base path="/work" title="Work" description="Projects by Arel Kair: a Wii Party recompilation for PC.">
-  <a class="back" href="/"><span aria-hidden="true">←</span> Back</a>
+  <a class="back" href="/"><Arrow dir="back" /> Back</a>
   <ul class="rows">
     {
       projects.map((project) => (
