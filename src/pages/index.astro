@@ -1,28 +1,37 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import { projects } from "../data/projects";
+import Arrow from "../components/Arrow.astro";
+import { projects, overallProgress } from "../data/projects";
 ---
 
 <Base path="">
-  <p class="intro">
-    I like finding out how programs work by taking them apart, and I build games and tools along the way. These are the biggest things I have made so far.
+  <p class="lead">
+    I like finding out how programs work by taking them apart, and I build games and tools along the way.
   </p>
-  <ul class="rows">
-    {
-      projects.map((project) => (
-        <li>
-          <a class="row" href={project.href} target="_blank" rel="noopener">
-            <span class="row-title">
-              {project.name}
-              <span class="arrow" aria-hidden="true">↗</span>
-            </span>
-            <span class="row-text">
-              <span>{project.short}</span>
-              <span class="row-detail">{project.detail}</span>
-            </span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  <section aria-labelledby="work">
+    <h2 id="work">Work</h2>
+    <ul class="rows">
+      {
+        projects.map((project) => (
+          <li>
+            <a class="row feature" href={project.href} target="_blank" rel="noopener">
+              <span class="feature-icon">
+                {project.icon && <Image src={project.icon} alt="" widths={[64, 128]} sizes="64px" loading="eager" />}
+              </span>
+              <span class="feature-body">
+                <span class="project-name">
+                  {project.name}
+                  <Arrow />
+                </span>
+                <span>{project.short}</span>
+                <span class="row-detail">{project.detail}</span>
+                <span class="bar meter" style={`--v:${overallProgress}`} role="img" aria-label={`${overallProgress}% complete`} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
 </Base>
