@@ -16,6 +16,5 @@ export type IconName =
   | "up"
   | "discord"
   | "github"
-  | "tiktok"
   | "x"
   | "youtube";

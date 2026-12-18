@@ -21,7 +21,6 @@ export const profiles: Profile[] = [
   { name: "GitHub", href: "https://github.com/arelkair", icon: "github", use: "Source code, releases and bug reports" },
   { name: "Discord", href: "https://discord.com/users/1505398694810357830", icon: "discord", use: "Direct messages" },
   { name: "YouTube", href: "https://www.youtube.com/@arelkair", icon: "youtube", use: "My channel" },
-  { name: "TikTok", href: "https://www.tiktok.com/@arelkair", icon: "tiktok", use: "My profile" },
 ];
 
 export interface Moment {
