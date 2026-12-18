@@ -1,9 +1,10 @@
 # Home
 The portfolio of Arel Kair: [arelkair.dev](https://arelkair.dev).
 ## Features
-- Home page listing Wii Party Recomp, linking to its website
-- A blog at arelkair.dev/blog, written in Markdown
-- A single column of text in black and white, set in Allo
+- An opening that takes a program apart into four layers as you scroll, in CSS only
+- Pages for the work, the case study, about and contact
+- A page for Vesna Linux, an unreleased distribution, with its progress in `src/data/vesna.ts`
+- A blog in Markdown about the bugs behind Wii Party Recomp, a list of every release with a filter, and RSS
 - Built with Astro, with no JavaScript sent to the browser
 ## Development
 ```

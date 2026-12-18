@@ -1,0 +1,448 @@
+---
+import Button from "./Button.astro";
+import Columns from "./Columns.astro";
+import { layers } from "../data/layers";
+
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<section class="stage" aria-label="Introduction">
+  <div class="stage-view">
+    <div class="stage-title">
+      <h1>I take programs apart.</h1>
+      <div class="stage-intro">
+        <p>I'm Arel Kair, a developer in Spain. I'm turning a Wii game into a program that runs on a PC.</p>
+        <Button href={href}>See Wii Party Recomp</Button>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      {
+        layers.map(({ id, code }, i) => (
+          <div class={`layer ${id}`} style={`--n:${layers.length - 1 - i}`}>
+            {code ? <pre>{code.join("\n")}</pre> : <Columns down />}
+          </div>
+        ))
+      }
+    </div>
+    <ol class="layer-notes">
+      {
+        layers.map(({ title, text }) => (
+          <li>
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .stage {
+    --w: min(74vw, 46svh);
+    --h: calc(var(--w) * 0.64);
+    --gap: calc(var(--w) * 0.17);
+    position: relative;
+  }
+
+  .stage-view {
+    position: relative;
+    display: grid;
+    overflow: clip;
+    perspective: 2400px;
+  }
+
+  .stage-title {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    padding: clamp(1.5rem, 5svh, 4rem) var(--edge) 0;
+  }
+
+  .stage-title h1 {
+    font-size: clamp(3.25rem, min(12.2vw, 24svh), 15rem);
+  }
+
+  .stage-intro {
+    display: grid;
+    justify-items: start;
+    gap: 1.5rem;
+  }
+
+  .stage-intro p {
+    max-width: 32ch;
+    color: var(--soft);
+    font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+    line-height: 1.35;
+  }
+
+  .stack {
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    margin: calc(var(--w) * 0.62) auto calc(var(--w) * 0.3);
+    transform: rotateX(54deg) rotateZ(-36deg);
+    transform-style: preserve-3d;
+  }
+
+  .layer {
+    container-type: size;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: calc(var(--w) * 0.014);
+    transform: translateZ(calc(var(--n) * var(--gap)));
+    backface-visibility: hidden;
+  }
+
+  .layer pre {
+    padding: 5cqw 6cqw;
+    font-weight: 500;
+    line-height: 1.34;
+  }
+
+  .screen {
+    background: var(--black);
+    box-shadow: inset 0 0 0 1px rgb(155 231 184 / 0.22);
+  }
+
+  .source {
+    background: linear-gradient(in oklab 120deg, var(--black) 20%, var(--forest) 130%);
+    box-shadow: inset 0 0 0 1px rgb(155 231 184 / 0.22);
+    color: var(--mint);
+  }
+
+  .source pre {
+    font-size: 3cqw;
+  }
+
+  .machine {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .machine pre {
+    font-size: 4.9cqw;
+  }
+
+  .bytes {
+    background: linear-gradient(in oklab 150deg, var(--mint), var(--green) 70%);
+    color: var(--black);
+  }
+
+  .bytes pre {
+    columns: 2;
+    column-gap: 5cqw;
+    font-size: 8.8cqw;
+    line-height: 1.44;
+  }
+
+  .layer-notes {
+    display: grid;
+    gap: 2rem;
+    padding: 0 var(--edge) var(--band);
+  }
+
+  .layer-notes h2 {
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 1;
+  }
+
+  .layer-notes p {
+    max-width: 26ch;
+    margin-top: 0.75rem;
+    color: var(--soft);
+    font-size: clamp(1.1875rem, 1.6vw, 1.5rem);
+    line-height: 1.35;
+  }
+
+  @media (min-width: 40rem) {
+    .layer-notes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .stage {
+      --w: min(45vw, 74svh);
+    }
+
+    .stage-intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+
+    .layer-notes {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .layer-notes h2 {
+      font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stage {
+        --x: 0px;
+        --y: -13svh;
+        --spread: 1.24;
+        height: 480svh;
+        view-timeline: --stage block;
+      }
+
+      .stage-view {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+
+      .stage-title {
+        align-content: start;
+        animation-name: title-out;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --stage;
+        animation-range: contain 2% contain 14%;
+      }
+
+      .stage-title:focus-within {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .stack {
+        position: absolute;
+        top: calc(50% - var(--h) / 2);
+        left: calc(50% - var(--w) / 2);
+        margin: 0;
+        animation-name: tilt;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --stage;
+        animation-range: contain 0% contain 100%;
+      }
+
+      .layer {
+        animation-name: lift;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --stage;
+        animation-range: contain 4% contain 24%;
+      }
+
+      .screen {
+        animation-name: lift, peel, fade;
+        animation-range: contain 4% contain 24%, contain 38% contain 48%, contain 43% contain 48%;
+        animation-fill-mode: both, forwards, forwards;
+        animation-composition: replace, add, replace;
+      }
+
+      .source {
+        animation-name: lift, peel, fade;
+        animation-range: contain 4% contain 24%, contain 56% contain 66%, contain 61% contain 66%;
+        animation-fill-mode: both, forwards, forwards;
+        animation-composition: replace, add, replace;
+      }
+
+      .machine {
+        animation-name: lift, peel, fade;
+        animation-range: contain 4% contain 24%, contain 74% contain 84%, contain 79% contain 84%;
+        animation-fill-mode: both, forwards, forwards;
+        animation-composition: replace, add, replace;
+      }
+
+      .layer-notes {
+        position: absolute;
+        inset: auto 0 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        padding-bottom: max(8svh, env(safe-area-inset-bottom));
+      }
+
+      .layer-notes li {
+        grid-area: 1 / 1;
+        align-self: end;
+        animation-name: note;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --stage;
+      }
+
+      .layer-notes li:nth-child(1) {
+        animation-range: contain 20% contain 42%;
+      }
+
+      .layer-notes li:nth-child(2) {
+        animation-range: contain 42% contain 60%;
+      }
+
+      .layer-notes li:nth-child(3) {
+        animation-range: contain 60% contain 78%;
+      }
+
+      .layer-notes li:nth-child(4) {
+        animation-name: note-last;
+        animation-range: contain 78% contain 88%;
+      }
+
+      .layer-notes h2 {
+        font-size: clamp(2.25rem, 10vw, 5rem);
+      }
+    }
+  }
+
+  @media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stage {
+        --x: -15vw;
+        --y: 3svh;
+        --spread: 2.06;
+      }
+
+      .layer-notes {
+        inset: 0 0 0 auto;
+        width: calc(32vw + var(--edge) - var(--gutter));
+        align-content: center;
+        padding: 0 var(--edge) 0 0;
+      }
+
+      .layer-notes li {
+        align-self: center;
+      }
+
+      .layer-notes h2 {
+        font-size: clamp(2.5rem, 4.6vw, 5.5rem);
+      }
+    }
+  }
+
+  @media (min-width: 100rem) and (prefers-reduced-motion: no-preference) {
+    .stage {
+      --x: -18vw;
+    }
+  }
+
+  @media (max-height: 34rem) and (min-width: 34rem) {
+    .stage {
+      --w: min(38vw, 92svh);
+    }
+
+    .stage-title {
+      gap: 0.75rem;
+      padding-top: 0.5rem;
+    }
+
+    .stage-title h1 {
+      font-size: min(8.6vw, 22svh);
+    }
+
+    .stage-intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+
+    .stage-intro p {
+      max-width: 40ch;
+      font-size: 1.0625rem;
+    }
+  }
+
+  @media (max-height: 34rem) and (min-width: 34rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .stage {
+        --x: -20vw;
+        --y: 4svh;
+        --spread: 2.2;
+      }
+
+      .layer-notes {
+        inset: 0 0 0 auto;
+        width: 44vw;
+        align-content: center;
+        padding: 0 var(--edge) 0 0;
+      }
+
+      .layer-notes li {
+        align-self: center;
+      }
+
+      .layer-notes h2 {
+        font-size: clamp(1.875rem, 5vw, 3rem);
+      }
+    }
+  }
+
+  @keyframes title-out {
+    to {
+      opacity: 0;
+      transform: translateY(-14svh);
+    }
+  }
+
+  @keyframes tilt {
+    0%,
+    3% {
+      transform: translate3d(0, calc(14svh + var(--h) * var(--spread) / 2), 0) rotateX(0deg) rotateZ(0deg) scale(var(--spread));
+    }
+
+    24% {
+      transform: translate3d(var(--x), calc(var(--y) + var(--gap) * 1.2), 0) rotateX(54deg) rotateZ(-36deg) scale(1);
+    }
+
+    100% {
+      transform: translate3d(var(--x), var(--y), 0) rotateX(46deg) rotateZ(-26deg) scale(1.06);
+    }
+  }
+
+  @keyframes lift {
+    from {
+      transform: translateZ(calc(var(--n) * 1px));
+    }
+  }
+
+  @keyframes peel {
+    to {
+      transform: translateZ(calc(var(--w) * 0.6));
+    }
+  }
+
+  @keyframes fade {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes note {
+    0%,
+    100% {
+      opacity: 0;
+    }
+
+    0% {
+      transform: translateY(2rem);
+    }
+
+    22%,
+    78% {
+      opacity: 1;
+      transform: none;
+    }
+
+    100% {
+      transform: translateY(-2rem);
+    }
+  }
+
+  @keyframes note-last {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+</style>

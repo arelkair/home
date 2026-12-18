@@ -1,0 +1,142 @@
+---
+import Base from "../../layouts/Base.astro";
+import Hero from "../../components/Hero.astro";
+import Icon from "../../components/Icon.astro";
+import VesnaNotice from "../../components/VesnaNotice.astro";
+import VesnaPhases from "../../components/VesnaPhases.astro";
+import { finishedPhases, vesna, vesnaProgress } from "../../data/vesna";
+
+const { current } = vesna;
+---
+
+<Base path={vesna.path} title={vesna.name} description={`${vesna.summary} ${vesna.notice.title}.`}>
+  <div class="top"><VesnaNotice /></div>
+  <Hero title={vesna.name}>
+    <p>{vesna.summary}</p>
+  </Hero>
+
+  <div class="light">
+    <section class="band goal" aria-labelledby="goal-title">
+      <h2 class="display" id="goal-title">What it wants to be</h2>
+      <p class="statement">{vesna.aim}</p>
+      <p>{vesna.audience}</p>
+    </section>
+
+    <section class="band" aria-labelledby="progress-title">
+      <h2 class="display" id="progress-title">About {vesnaProgress}% done</h2>
+      <div class="split status">
+        <div class="text">
+          <p class="large">{finishedPhases} of {vesna.phases.length} phases are finished and the next one is in progress.</p>
+          <p>{vesna.estimate}</p>
+        </div>
+        <VesnaNotice />
+      </div>
+      <VesnaPhases />
+    </section>
+
+    <section class="band split" aria-labelledby="built-title">
+      <h2 id="built-title">What already works</h2>
+      <dl class="pairs">
+        {
+          vesna.built.map(([name, text]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="band split" aria-labelledby="current-title">
+      <h2 id="current-title">{current.title}</h2>
+      <div class="text">
+        <p class="large">{current.text}</p>
+        <div class="lists">
+          <div>
+            <h3>Finished</h3>
+            <ul>
+              {current.done.map((item) => <li><Icon name="check" />{item}</li>)}
+            </ul>
+          </div>
+          <div>
+            <h3>Next</h3>
+            <ul>
+              {current.next.map((item) => <li><Icon name="todo" />{item}</li>)}
+            </ul>
+          </div>
+        </div>
+        <p>{current.targets}</p>
+      </div>
+    </section>
+
+    <section class="band split" aria-labelledby="plan-title">
+      <h2 id="plan-title">What is planned</h2>
+      <dl class="pairs">
+        {
+          vesna.plan.map(([name, text]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .top {
+    padding: 0.75rem var(--edge) 0;
+  }
+
+  .goal {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .goal .display {
+    margin: 0;
+  }
+
+  .statement {
+    max-width: 26em;
+    font-size: clamp(1.5rem, 3.2vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .statement + p {
+    font-size: 1.25rem;
+  }
+
+  .status {
+    align-items: start;
+    margin-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 2rem;
+    margin-block: 1rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem;
+    line-height: 1.4;
+  }
+
+  li :global(.icon) {
+    margin-top: 0.1875rem;
+  }
+</style>

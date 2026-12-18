@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<nav class="track" aria-label="Page">
+  <a href="#top" aria-label="Back to top">
+    <span class="tile"><Icon name="up" /></span>
+  </a>
+</nav>
+
+<style>
+  .track {
+    container-type: size;
+    position: absolute;
+    z-index: 2;
+    top: 160svh;
+    right: var(--edge);
+    bottom: 1.5rem;
+    width: 2.75rem;
+    pointer-events: none;
+  }
+
+  a {
+    position: sticky;
+    top: calc(100dvh - 4.25rem);
+    display: block;
+    width: 2.75rem;
+    border-radius: 50%;
+    pointer-events: auto;
+  }
+
+  .tile {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--black);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--white) 26%, var(--black));
+    color: var(--white);
+  }
+
+  a:is(:hover, :focus-visible) .tile {
+    box-shadow: none;
+  }
+
+  @container (height < 6rem) {
+    a {
+      display: none;
+    }
+  }
+</style>

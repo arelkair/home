@@ -1,32 +1,175 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Arrow from "../../components/Arrow.astro";
-import { formatDate, getPosts } from "../../data/blog";
+import Button from "../../components/Button.astro";
+import Columns from "../../components/Columns.astro";
+import Icon from "../../components/Icon.astro";
+import { formatDate, getPosts, minutes } from "../../data/blog";
+import { releases } from "../../data/releases";
 
-const posts = await getPosts();
+const [latest, ...posts] = await getPosts();
 ---
 
-<Base path="/blog" title="Blog" description="Notes by Arel Kair on computers and reverse engineering.">
-  <a class="back" href="/"><Arrow dir="back" /> Back</a>
-  {
-    posts.length ? (
-      <ul class="rows">
-        {posts.map((post) => (
+<Base path="/blog" title="Blog" description="Arel Kair writes about the bugs and decisions behind Wii Party Recomp.">
+  <header class="top">
+    <h1>Blog</h1>
+    <a class="latest" href={`/blog/${latest.id}`}>
+      <span class="art"><Columns down /></span>
+      <span class="latest-text">
+        <span class="title">{latest.data.title}</span>
+        <span class="about">{latest.data.description}</span>
+        <span>{minutes(latest)} minute read</span>
+      </span>
+      <span class="tile"><Icon name="next" /></span>
+    </a>
+  </header>
+
+  <section class="light band" aria-label="More posts">
+    <ul>
+      {
+        posts.map((post) => (
           <li>
-            <a class="row" href={`/blog/${post.id}`}>
-              <span class="row-title">{post.data.title}</span>
-              <span class="row-text">
-                <span>{post.data.description}</span>
-                <time class="row-detail" datetime={post.data.date.toISOString()}>
-                  {formatDate(post.data.date)}
-                </time>
+            <a href={`/blog/${post.id}`}>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+              <span class="meta">
+                <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>, {minutes(post)} minute read
               </span>
+              <span class="tile"><Icon name="next" /></span>
             </a>
           </li>
-        ))}
-      </ul>
-    ) : (
-      <p class="empty">No posts yet.</p>
-    )
-  }
+        ))
+      }
+    </ul>
+    <div class="actions">
+      <Button href="/blog/releases" icon="list">See all {releases.length} releases</Button>
+      <Button href="/rss.xml" icon="rss" quiet>Follow by RSS</Button>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .top {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(2.5rem, 6vw, 6rem) var(--edge) clamp(1.125rem, 3.2vw, 3.5rem);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .latest {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+    min-height: clamp(26rem, 44vw, 42rem);
+    padding: clamp(1.25rem, 3vw, 3rem);
+    overflow: hidden;
+    border-radius: 0.75rem;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .art {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 64%;
+  }
+
+  .latest-text {
+    display: grid;
+    gap: 0.875rem;
+    color: var(--soft);
+  }
+
+  .title {
+    max-width: 13em;
+    color: var(--ink);
+    font-size: clamp(2rem, 5.4vw, 5.75rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .about {
+    max-width: 44ch;
+    color: var(--ink);
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.4;
+  }
+
+  .latest .tile {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .latest:is(:hover, :focus-visible) .tile {
+    background: var(--mint);
+  }
+
+  li a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem 2rem;
+    padding-block: clamp(1.75rem, 3.4vw, 3.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  li:first-child a {
+    padding-top: 0;
+  }
+
+  li .tile {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    align-self: center;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  li p {
+    font-size: 1.1875rem;
+    line-height: 1.45;
+  }
+
+  .meta {
+    color: var(--soft);
+  }
+
+  .actions {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  @media (min-width: 60rem) {
+    li a {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) auto;
+      column-gap: clamp(2rem, 5vw, 5rem);
+    }
+
+    h2 {
+      grid-row: 1 / span 2;
+    }
+
+    li p {
+      align-self: end;
+    }
+
+    li p,
+    .meta {
+      grid-column: 2;
+    }
+
+    li .tile {
+      grid-row: 1 / span 2;
+      grid-column: 3;
+    }
+  }
+</style>

@@ -1,0 +1,122 @@
+---
+import { steps } from "../data/translation";
+---
+
+<figure class="translation">
+  <div class="translation-head">
+    <span>What it does</span>
+    <span>PowerPC (Wii)</span>
+    <span>C++ (PC)</span>
+  </div>
+  <ol>
+    {
+      steps.map((step) => (
+        <li>
+          <p>{step.says}</p>
+          <pre class="from"><code>{step.from.join("\n")}</code></pre>
+          <pre class="to"><code>{step.to.join("\n")}</code></pre>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption>An example routine that adds up a list, not code from the game. The C++ is real output from my recompiler.</figcaption>
+</figure>
+
+<style>
+  .translation {
+    --ground: var(--black);
+    --ink: var(--white);
+    --soft: color-mix(in oklab, var(--ink) 74%, var(--ground));
+    --line: color-mix(in oklab, var(--ink) 16%, var(--ground));
+    padding: clamp(1.25rem, 3.4vw, 3rem);
+    border-radius: 0.75rem;
+    background: linear-gradient(in oklab 100deg, var(--black) 45%, var(--forest) 130%);
+    color: var(--ink);
+  }
+
+  .translation-head {
+    color: var(--soft);
+    font-size: 1rem;
+  }
+
+  .translation-head span:first-child {
+    display: none;
+  }
+
+  .translation-head,
+  .translation li {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 14fr);
+    column-gap: 0.75rem;
+  }
+
+  .translation li {
+    padding-block: 1.125rem;
+  }
+
+  .translation li:last-child {
+    padding-bottom: 0;
+  }
+
+  .translation li p {
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .translation pre {
+    font-size: clamp(0.7rem, 1.3vw, 1rem);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .translation .from {
+    color: var(--soft);
+  }
+
+  .translation .to {
+    color: var(--mint);
+  }
+
+  @media (max-width: 22rem) {
+    .translation-head,
+    .translation li {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.5rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .translation-head span:first-child {
+      display: block;
+    }
+
+    .translation-head,
+    .translation li {
+      grid-template-columns: minmax(0, 10fr) minmax(0, 8fr) minmax(0, 11fr);
+      column-gap: 2.5rem;
+    }
+
+    .translation li {
+      padding-block: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .translation li:first-child {
+      margin-top: 1.25rem;
+    }
+
+    .translation li p {
+      grid-column: auto;
+      margin: 0;
+    }
+  }
+
+  figcaption {
+    margin-top: 1.75rem;
+    color: var(--soft);
+    font-size: 1rem;
+  }
+</style>

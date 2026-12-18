@@ -1,36 +1,79 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
-import Arrow from "../../components/Arrow.astro";
+import Button from "../../components/Button.astro";
+import Hero from "../../components/Hero.astro";
+import VesnaNotice from "../../components/VesnaNotice.astro";
 import { t } from "../../i18n";
 import { projects } from "../../data/projects";
+import { vesna, vesnaProgress } from "../../data/vesna";
 ---
 
-<Base path="/work" title="Work" description="Projects by Arel Kair: a Wii Party recompilation for PC.">
-  <a class="back" href="/"><Arrow dir="back" /> Back</a>
-  <ul class="rows">
+<Base path="/work" title="Work" description="Projects by Arel Kair: a Wii Party recompilation for PC, and Vesna Linux, a distribution that is not available yet.">
+  <Hero title="Work" />
+  <ul class="light band">
     {
       projects.map((project) => (
-        <li>
-          <a class="row project" href={`/work/${project.slug}`}>
-            <span class:list={["project-media", { icon: !project.cover }]}>
-              {project.cover ? (
-                <Image src={project.cover.src} alt="" widths={[240, 480]} sizes="240px" loading="lazy" />
-              ) : (
-                project.icon && <Image src={project.icon} alt="" widths={[96, 192]} sizes="96px" loading="lazy" />
-              )}
-            </span>
-            <span class="project-body">
-              <span class="project-name">{project.name}</span>
-              <span>{t(project.summary)}</span>
-              <span class="row-detail">
-                {t(project.status)} since {t(project.since)}
-              </span>
-              <span class="row-detail">{project.stack.join(", ")}</span>
-            </span>
-          </a>
+        <li class="split">
+          <div class="title">
+            <Image src={project.icon} alt="" widths={[96, 192]} sizes="96px" loading="eager" />
+            <h2>{project.name}</h2>
+          </div>
+          <div class="text">
+            <p class="large">{t(project.summary)}</p>
+            <p class="meta">
+              {t(project.status)} since {t(project.since)}. Runs on Windows and, as an experimental version, on Linux. Written in {project.stack.slice(0, 2).join(" and ")}, open source under the GPL.
+            </p>
+            <p class="actions">
+              <Button href={`/work/${project.slug}`}>Read the case study</Button>
+              <Button href={project.href} quiet>Visit the project site</Button>
+            </p>
+          </div>
         </li>
       ))
     }
+    <li class="split">
+      <div class="title">
+        <h2>{vesna.name}</h2>
+      </div>
+      <div class="text">
+        <VesnaNotice />
+        <p class="large">{vesna.summary}</p>
+        <p class="meta">In development, about {vesnaProgress}% done by phases, as an estimate.</p>
+        <p class="actions">
+          <Button href={vesna.path}>See the plan and the progress</Button>
+        </p>
+      </div>
+    </li>
   </ul>
 </Base>
+
+<style>
+  li + li {
+    margin-top: var(--band);
+  }
+
+  .title {
+    display: grid;
+    align-content: start;
+    gap: 1.5rem;
+  }
+
+  .title img {
+    width: 6rem;
+    height: auto;
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 4.6vw, 4.5rem);
+    line-height: 1;
+  }
+
+  .meta {
+    color: var(--soft);
+  }
+
+  .actions {
+    margin-top: 0.75rem;
+  }
+</style>

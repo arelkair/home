@@ -1,0 +1,65 @@
+---
+import Columns from "./Columns.astro";
+import Icon from "./Icon.astro";
+import { profiles } from "../data/profile";
+
+interface Props {
+  plain: boolean;
+  contact: boolean;
+}
+
+const { plain, contact } = Astro.props;
+---
+
+<footer>
+  {!plain && <div class="art"><Columns down /></div>}
+  <div class="row">
+    <p>Arel Kair</p>
+    {
+      !contact && (
+        <ul>
+          {profiles.map(({ name, href, icon }) => (
+            <li>
+              <a href={href} rel="me" aria-label={name}>
+                <span class="tile"><Icon name={icon} /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</footer>
+
+<style>
+  .art {
+    position: relative;
+    height: clamp(12rem, 24vw, 24rem);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem 3rem;
+    padding: clamp(1.5rem, 3vw, 3rem) var(--edge) 1.5rem;
+  }
+
+  .row p {
+    max-width: calc(100% - 3.75rem);
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+
+  ul {
+    display: flex;
+    gap: 0.5rem;
+    margin-right: 3.75rem;
+  }
+
+  .tile {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+</style>

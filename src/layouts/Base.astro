@@ -1,33 +1,33 @@
 ---
+import "@fontsource-variable/instrument-sans/wght.css";
 import "../styles/global.css";
-import "allo-font/allo-friendly.css";
+import instrumentSans from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Top from "../components/Top.astro";
+import { profiles } from "../data/profile";
 import { t } from "../i18n";
-import alloLatin from "allo-font/fonts/webfonts/AlloVariableFriendly.woff2?url";
 
 interface Props {
   path: string;
   title?: string;
   description?: string;
+  plain?: boolean;
 }
 
-const { path, title, description } = Astro.props;
+const { path, title, description, plain = false } = Astro.props;
 const site = Astro.site!.origin;
-const pageTitle = title ? `${title}, Arel Kair` : "Arel Kair";
+const pageTitle = title ? `${title}, Arel Kair` : "Arel Kair, reverse engineering and static recompilation";
 const pageDescription = description ?? t("metaDescription");
-const canonical = site + (path || "/");
+const canonical = site + path;
 const person = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Arel Kair",
-  url: `${site}/`,
-  sameAs: ["https://github.com/arelkair", "https://x.com/arelkair", "https://www.youtube.com/@arelkair", "https://www.tiktok.com/@arelkair"],
+  url: `${site}/home`,
+  sameAs: profiles.map(({ href }) => href),
+  knowsAbout: ["Reverse engineering", "Static recompilation", "Low-level systems"],
   address: { "@type": "PostalAddress", addressCountry: "ES" },
-};
-const profiles: Record<string, string> = {
-  "https://github.com/arelkair": "GitHub",
-  "https://x.com/arelkair": "X",
-  "https://www.youtube.com/@arelkair": "YouTube",
-  "https://www.tiktok.com/@arelkair": "TikTok",
 };
 ---
 
@@ -36,44 +36,35 @@ const profiles: Record<string, string> = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{pageTitle}</title>
+    <title>Arel Kair</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f0f0f" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0d0b" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={`${site}/og.png`} />
+    <meta property="og:image" content={`${site}/og.png?v=5`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Arel Kair. I take programs apart." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href={alloLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml" />
+    <link rel="preload" href={instrumentSans} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg?v=10" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Arel Kair" href="/rss.xml" />
     <script type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] })} />
-    {path === "" && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    {path === "/home" && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
-  <body>
-    <header class="masthead">
-      <div>
-        <a class="name" href="/">Arel Kair</a>
-        <p class="tagline">Computers <span>&amp;</span> Reverse Engineering</p>
-      </div>
-      <nav aria-label="Sections">
-        <a href="/work" aria-current={path.startsWith("/work") ? "page" : undefined}>Work</a>
-        <a href="/blog" aria-current={path.startsWith("/blog") ? "page" : undefined}>Blog</a>
-      </nav>
-    </header>
-    <main id="main">
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <Header path={path} />
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="foot">
-      <nav aria-label="Profiles">
-        {person.sameAs.map((href) => <a href={href} target="_blank" rel="noopener">{profiles[href]}</a>)}
-      </nav>
-    </footer>
+    <Footer plain={plain} contact={path === "/contact"} />
+    <Top />
   </body>
 </html>

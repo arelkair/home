@@ -1,0 +1,60 @@
+---
+import Icon from "./Icon.astro";
+import type { IconName } from "../data/icons";
+
+interface Props {
+  href: string;
+  icon?: IconName;
+  quiet?: boolean;
+}
+
+const { href, icon = href.startsWith("/") ? "next" : "out", quiet = false } = Astro.props;
+---
+
+<a class:list={["button", { quiet }]} href={href}>
+  <slot />
+  <span class="tile"><Icon name={icon} /></span>
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.125rem;
+    padding: 0.375rem 0.375rem 0.375rem 1.125rem;
+    border-radius: var(--radius);
+    background: var(--ink);
+    color: var(--ground);
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .button:hover {
+    background: color-mix(in oklab, var(--ink) 86%, var(--ground));
+  }
+
+  .button .tile {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.375rem;
+    background: var(--mint);
+    color: var(--black);
+  }
+
+  .quiet {
+    background: var(--line);
+    color: var(--ink);
+  }
+
+  .quiet:hover {
+    background: color-mix(in oklab, var(--ink) 20%, var(--ground));
+  }
+
+  .quiet .tile,
+  .quiet:hover .tile {
+    background: color-mix(in oklab, var(--ink) 10%, transparent);
+    color: var(--ink);
+  }
+</style>

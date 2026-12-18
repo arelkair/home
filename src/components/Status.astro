@@ -1,0 +1,67 @@
+---
+import Icon from "./Icon.astro";
+
+const lists = [
+  {
+    title: "Works today",
+    icon: "check",
+    items: [
+      "Every menu, and a whole board game from the first turn to the final ranking",
+      "All 79 minigames, played by hand without faults",
+      "Keyboard, mouse and up to four gamepads",
+      "A launcher that builds the game from your own disc",
+    ],
+  },
+  {
+    title: "Still to do",
+    icon: "todo",
+    items: ["Playing the other modes to the end", "A steady 60 fps on slower PCs", "Ultrawide screens and online play", "Testing Linux beyond Ubuntu"],
+  },
+] as const;
+---
+
+<div class="status">
+  {
+    lists.map(({ title, icon, items }) => (
+      <div>
+        <h3>{title}</h3>
+        <ul>
+          {items.map((item) => (
+            <li>
+              <Icon name={icon} />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .status {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+  }
+
+  ul {
+    display: grid;
+    gap: 0.875rem;
+    margin-top: 1.25rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.875rem;
+    color: var(--soft);
+    font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  li :global(.icon) {
+    margin-top: 0.125rem;
+    color: var(--ink);
+  }
+</style>

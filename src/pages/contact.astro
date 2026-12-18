@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Icon from "../components/Icon.astro";
+import { profiles } from "../data/profile";
+---
+
+<Base path="/contact" title="Contact" description="Where to find and message Arel Kair." plain>
+  <Hero title="Contact" plain>
+    <p>For a problem with the game, open an issue on GitHub. For anything else, write to me.</p>
+  </Hero>
+  <ul class="band">
+    {
+      profiles.map(({ name, label = name, href, icon, use }) => (
+        <li>
+          <a href={href} rel="me">
+            <span class="top">
+              <Icon name={icon} />
+              <Icon name="out" />
+            </span>
+            <span class="name">{label}</span>
+            <span>{use}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0.75rem;
+    padding-block: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  a {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    gap: 0.5rem;
+    height: 100%;
+    min-height: clamp(10rem, 19vw, 18rem);
+    padding: clamp(1.25rem, 2vw, 2rem);
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: var(--line);
+    text-decoration: none;
+    transition: color 320ms ease;
+  }
+
+  a::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(in oklab to top, var(--white), var(--mint) 60%, var(--green));
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    padding-bottom: 1.5rem;
+  }
+
+  .top :global(.icon) {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .name {
+    font-size: clamp(1.75rem, 3vw, 3rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  li:first-child a {
+    min-height: clamp(15rem, 27vw, 26rem);
+    background: linear-gradient(in oklab 100deg, var(--mint), var(--green) 120%);
+    color: var(--black);
+  }
+
+  li:first-child .name {
+    font-size: clamp(3rem, 9vw, 10rem);
+    letter-spacing: -0.045em;
+  }
+
+  a:is(:hover, :focus-visible) {
+    color: var(--black);
+  }
+
+  a:is(:hover, :focus-visible)::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .top :global(.icon:last-child) {
+      opacity: 0.35;
+      transition: opacity 320ms ease;
+    }
+
+    a:is(:hover, :focus-visible) .top :global(.icon:last-child) {
+      opacity: 1;
+    }
+  }
+</style>

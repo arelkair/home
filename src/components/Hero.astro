@@ -1,0 +1,47 @@
+---
+import Columns from "./Columns.astro";
+
+interface Props {
+  title: string;
+  plain?: boolean;
+  long?: boolean;
+}
+
+const { title, plain = false, long = false } = Astro.props;
+---
+
+<header class:list={["hero", { long }]}>
+  <h1>{title}</h1>
+  <slot />
+  {!plain && <div class="art"><Columns /></div>}
+</header>
+
+<style>
+  .hero {
+    display: grid;
+    justify-items: start;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(2.5rem, 6vw, 6rem) var(--edge) 0;
+  }
+
+  .hero > :global(p) {
+    max-width: 36ch;
+    color: var(--soft);
+    font-size: clamp(1.1875rem, 1.7vw, 1.625rem);
+    line-height: 1.35;
+  }
+
+  .long h1 {
+    max-width: 12em;
+    font-size: clamp(2.75rem, 8vw, 8.5rem);
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+
+  .art {
+    position: relative;
+    justify-self: stretch;
+    height: clamp(13rem, 28vw, 28rem);
+    margin-inline: calc(var(--edge) * -1);
+  }
+</style>

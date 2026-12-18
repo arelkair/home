@@ -1,0 +1,205 @@
+---
+import Base from "../../layouts/Base.astro";
+import Button from "../../components/Button.astro";
+import Hero from "../../components/Hero.astro";
+import Icon from "../../components/Icon.astro";
+import type { IconName } from "../../data/icons";
+import { linkTo, releases, type Kind } from "../../data/releases";
+
+const format = (date: string, options: Intl.DateTimeFormatOptions) => new Date(date).toLocaleDateString("en-GB", { ...options, timeZone: "UTC" });
+const months = Map.groupBy(releases, ({ date }) => format(date, { month: "long", year: "numeric" }));
+const kinds: Record<Kind, [string, IconName]> = { new: ["New", "spark"], fix: ["Fixes", "fix"], fast: ["Speed", "fast"] };
+---
+
+<Base path="/blog/releases" title="Releases" description="Every release of Wii Party Recomp, explained in one line.">
+  <Hero title="Releases" plain>
+    <p>Every version of Wii Party Recomp, in one line each.</p>
+    <div class="actions">
+      <Button href="/blog" icon="doc" quiet>Read the blog</Button>
+      <Button href="/rss.xml" icon="rss" quiet>Follow by RSS</Button>
+    </div>
+  </Hero>
+
+  <div class="light log">
+    <fieldset>
+      <legend>Show</legend>
+      <label><input type="radio" name="kind" value="all" checked /><Icon name="list" />All</label>
+      {
+        Object.entries(kinds).map(([id, [label, icon]]) => (
+          <label>
+            <input type="radio" name="kind" value={id} />
+            <Icon name={icon} />
+            {label}
+          </label>
+        ))
+      }
+    </fieldset>
+    {
+      [...months].map(([name, items]) => (
+        <section class="month">
+          <h2>{name}</h2>
+          <ul>
+            {items.map(({ version, date, kind, text }) => (
+              <li data-kind={kind}>
+                <a href={linkTo(version)}>
+                  <Icon name={kinds[kind][1]} />
+                  <span class="what">{text}</span>
+                  <span class="version">{version}</span>
+                  <time datetime={date}>{format(date, { day: "numeric", month: "short" })}</time>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .log {
+    margin-top: clamp(2.5rem, 5vw, 5rem);
+    padding: clamp(1rem, 2vw, 2rem) var(--edge) var(--band);
+  }
+
+  fieldset {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: flex;
+    gap: 0.375rem;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 0.625rem var(--edge);
+    border: 0;
+    background: var(--ground);
+  }
+
+  legend {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 0.75rem 1rem;
+    border-radius: var(--radius);
+    background: var(--line);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  label:hover {
+    background: var(--mint);
+    color: var(--black);
+  }
+
+  label:has(:checked) {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  label:has(:focus-visible) {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .log:has([value="new"]:checked) li:not([data-kind="new"]),
+  .log:has([value="fix"]:checked) li:not([data-kind="fix"]),
+  .log:has([value="fast"]:checked) li:not([data-kind="fast"]),
+  .log:has([value="new"]:checked) .month:not(:has([data-kind="new"])),
+  .log:has([value="fix"]:checked) .month:not(:has([data-kind="fix"])),
+  .log:has([value="fast"]:checked) .month:not(:has([data-kind="fast"])) {
+    display: none;
+  }
+
+  .month {
+    display: grid;
+    gap: 1rem clamp(2rem, 6vw, 6rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.375rem, 2vw, 1.75rem);
+    line-height: 1.2;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.125rem 1rem;
+    margin-inline: -0.75rem;
+    padding: 1rem 0.75rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  a:hover {
+    background: var(--line);
+  }
+
+  a :global(.icon) {
+    align-self: start;
+    margin-top: 0.25rem;
+    color: var(--accent);
+  }
+
+  .what {
+    font-size: 1.1875rem;
+    line-height: 1.4;
+  }
+
+  time,
+  .version {
+    color: var(--soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  time {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  @media (max-width: 30rem) {
+    label {
+      padding-inline: 0.625rem 0.75rem;
+      font-size: 1rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .month {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    }
+
+    h2 {
+      position: sticky;
+      top: 5.5rem;
+      align-self: start;
+      margin-top: 0.875rem;
+    }
+
+    a {
+      grid-template-columns: auto minmax(0, 1fr) 4rem 4.5rem;
+    }
+
+    time {
+      grid-row: auto;
+      grid-column: auto;
+      text-align: end;
+    }
+  }
+</style>

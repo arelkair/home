@@ -1,0 +1,147 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Icon from "../components/Icon.astro";
+import Stage from "../components/Stage.astro";
+import Status from "../components/Status.astro";
+import VesnaNotice from "../components/VesnaNotice.astro";
+import VesnaPhases from "../components/VesnaPhases.astro";
+import { downloadUrl } from "../data/releases";
+import { overallProgress, projects } from "../data/projects";
+import { getPosts } from "../data/blog";
+import { vesna, vesnaProgress } from "../data/vesna";
+
+const [project] = projects;
+const [latest] = await getPosts();
+const pages = [
+  ["/work", "Work", "The case study, with the code, the numbers and the bugs"],
+  ["/about", "About", "What I do, how I got here and what I build with"],
+  ["/blog", "Blog", latest.data.title],
+  ["/contact", "Contact", "Where to find me"],
+];
+---
+
+<Base path="/home" plain>
+  <Stage href={`/work/${project.slug}`} />
+
+  <section class="light band" aria-labelledby="project-title">
+    <h2 class="display" id="project-title">Wii Party Recomp</h2>
+    <div class="split intro">
+      <p class="large">Wii Party was written for one console. My recompiler reads its machine code and writes the same steps in C++, so the game runs on Windows and Linux without an emulator.</p>
+      <p>It is {overallProgress}% done, by my own estimate. About 7,350 functions and 115 modules become one native program.</p>
+    </div>
+    <Status />
+    <p class="actions">
+      <Button href={`/work/${project.slug}`}>Read the case study</Button>
+      <Button href={downloadUrl} icon="download" quiet>Download the launcher</Button>
+    </p>
+  </section>
+
+  <section class="band vesna" aria-labelledby="vesna-title">
+    <VesnaNotice />
+    <h2 class="display" id="vesna-title">{vesna.name}</h2>
+    <div class="split intro">
+      <p class="large">{vesna.summary} {vesna.aim}</p>
+      <p>About {vesnaProgress}% done. {vesna.estimate}</p>
+    </div>
+    <VesnaPhases brief />
+    <p class="actions">
+      <Button href={vesna.path}>See the plan and the progress</Button>
+    </p>
+  </section>
+
+  <nav class="band index" aria-label="Pages">
+    {
+      pages.map(([href, name, text]) => (
+        <a href={href}>
+          <span class="name">{name}</span>
+          <span class="what">{text}</span>
+          <span class="tile"><Icon name="next" /></span>
+        </a>
+      ))
+    }
+  </nav>
+</Base>
+
+<style>
+  .intro {
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .intro p:last-child {
+    align-self: end;
+    color: var(--soft);
+  }
+
+  .actions {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .vesna {
+    padding-bottom: 0;
+  }
+
+  .vesna .display {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  .index {
+    display: grid;
+    padding-bottom: clamp(1rem, 2vw, 2rem);
+  }
+
+  .index a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    padding-block: clamp(1.25rem, 2.2vw, 2rem);
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .name {
+    font-size: clamp(2.25rem, 5.6vw, 5.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    transition: color 180ms ease;
+  }
+
+  .what {
+    grid-row: 2;
+    color: var(--soft);
+  }
+
+  .tile {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+
+  @media (hover: hover) {
+    .index a:hover .name {
+      color: var(--mint);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .index a {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+    }
+
+    .name {
+      grid-row: 1;
+      grid-column: 1;
+    }
+
+    .what {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .tile {
+      grid-row: 1;
+      grid-column: 3;
+    }
+  }
+</style>

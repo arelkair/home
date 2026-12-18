@@ -1,8 +1,19 @@
 ---
 import Base from "../layouts/Base.astro";
-import { t } from "../i18n";
+import Button from "../components/Button.astro";
+import Hero from "../components/Hero.astro";
 ---
 
-<Base path="/404" title="404">
-  <p>{t("nfText")}</p>
+<Base path="/404" title="Page not found">
+  <Hero title="This page does not exist." plain>
+    <p>The address may be wrong, or the page was removed.</p>
+    <Button href="/home" icon="home">Go to the home page</Button>
+  </Hero>
+  <div class="space"></div>
 </Base>
+
+<style>
+  .space {
+    height: clamp(3rem, 7vw, 7rem);
+  }
+</style>

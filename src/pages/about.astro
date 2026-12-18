@@ -1,0 +1,117 @@
+---
+import Base from "../layouts/Base.astro";
+import Button from "../components/Button.astro";
+import Hero from "../components/Hero.astro";
+import { timeline, tools } from "../data/profile";
+---
+
+<Base path="/about" title="About" description="Arel Kair works on reverse engineering, static recompilation, low-level systems and AI, from Spain.">
+  <Hero title="About" />
+
+  <div class="light">
+    <section class="band who" aria-label="Who I am">
+      <p class="statement">I work on reverse engineering, static recompilation, low-level systems and AI. I build complex projects from the ground up, because that is how I learn what is inside them.</p>
+      <p>Away from that I like cybersecurity, robotics, 3D printing, retro consoles and old technology in general.</p>
+    </section>
+
+    <section class="band" aria-labelledby="timeline-title">
+      <h2 class="display" id="timeline-title">How I got here</h2>
+      <ol>
+        {
+          timeline.map(({ date, label, text, link: [name, href] }) => (
+            <li>
+              <time datetime={date}>{label}</time>
+              <p>{text}</p>
+              <Button href={href} quiet>
+                {name}
+              </Button>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="band" aria-labelledby="tools-title">
+      <h2 class="display" id="tools-title">What I build with</h2>
+      <dl>
+        {
+          tools.map(([name, use]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{use}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .who {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .statement {
+    max-width: 24em;
+    font-size: clamp(1.625rem, 3.9vw, 4rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  .statement + p,
+  dd {
+    color: var(--soft);
+  }
+
+  li {
+    display: grid;
+    justify-items: start;
+    gap: 0.875rem 2rem;
+    padding-block: clamp(1.25rem, 2.2vw, 2rem);
+    border-top: 1px solid var(--line);
+  }
+
+  time,
+  dt {
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  time {
+    font-size: clamp(1.625rem, 3vw, 3rem);
+  }
+
+  li p {
+    font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+    line-height: 1.45;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: clamp(1.75rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem);
+  }
+
+  dt {
+    font-size: clamp(1.625rem, 2.6vw, 2.75rem);
+  }
+
+  dd {
+    max-width: 34ch;
+    margin-top: 0.625rem;
+  }
+
+  @media (min-width: 60rem) {
+    li {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+      align-items: center;
+    }
+
+    li > :global(.button) {
+      justify-self: end;
+    }
+  }
+</style>

@@ -1,18 +1,18 @@
 ---
 import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
-import Arrow from "../../components/Arrow.astro";
+import Bugs from "../../components/Bugs.astro";
+import Button from "../../components/Button.astro";
+import Hero from "../../components/Hero.astro";
+import Translation from "../../components/Translation.astro";
 import { t } from "../../i18n";
 import { overallProgress, projects, type Project } from "../../data/projects";
 
 export function getStaticPaths() {
-  return projects.map((project, i) => ({
-    params: { slug: project.slug },
-    props: { project, next: projects[(i + 1) % projects.length] },
-  }));
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
-const { project, next } = Astro.props as { project: Project; next: Project };
+const { project } = Astro.props as { project: Project };
 const facts: [string, string][] = [
   ["factStatus", project.status],
   ["factSince", project.since],
@@ -22,104 +22,102 @@ const facts: [string, string][] = [
 ---
 
 <Base path={`/work/${project.slug}`} title={project.name} description={t(project.lead)}>
-  <a class="back" href="/work"><Arrow dir="back" /> {t("backWork")}</a>
-  <header>
-    <h1>{project.name}</h1>
+  <Hero title={project.name}>
     <p>{t(project.lead)}</p>
-    <p class="inline">
+    <div class="actions">
       {
-        project.links.map(([label, url]) => (
-          <a href={url} target="_blank" rel="noopener">
+        project.links.map(([label, url, icon], i) => (
+          <Button href={url} icon={icon} quiet={i > 0}>
             {t(label)}
-          </a>
+          </Button>
         ))
       }
-    </p>
-  </header>
+    </div>
+  </Hero>
 
-  {
-    project.cover && (
-      <figure>
-        <Image src={project.cover.src} alt={t(project.cover.alt)} widths={[640, 1280]} sizes="(min-width: 640px) 576px, 100vw" loading="eager" />
-      </figure>
-    )
-  }
+  <div class="light">
+    <section class="band split" aria-labelledby="facts-title">
+      <h2 id="facts-title">At a glance</h2>
+      <dl class="pairs">
+        {
+          facts.map(([term, value]) => (
+            <div>
+              <dt>{t(term)}</dt>
+              <dd>{t(value)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
 
-  <dl class="facts">
     {
-      facts.map(([term, value]) => (
-        <div>
-          <dt>{t(term)}</dt>
-          <dd>{t(value)}</dd>
-        </div>
+      project.sections.slice(0, 2).map((section) => (
+        <section class="band split">
+          <h2>{t(section.title)}</h2>
+          <div class="text">
+            {section.blocks.map((block) => "p" in block && <p>{t(block.p)}</p>)}
+          </div>
+        </section>
       ))
     }
-  </dl>
 
-  {
-    project.progress && (
-      <section aria-labelledby="progress">
-        <h2 id="progress">
-          {t("wiiProgress")}, {overallProgress}%
-        </h2>
-        <dl class="meters">
-          {project.progress.map(([name, value]) => (
-            <div>
-              <dt>{t(name)}</dt>
-              <dd>
-                <span class="bar" style={`--v:${value}`} aria-hidden="true" />
-                <span class="pct">{value}%</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <p class="note">{t("wiiEstimate")}</p>
-      </section>
-    )
-  }
+    {
+      project.progress && (
+        <section class="band split" aria-labelledby="progress-title">
+          <div class="text">
+            <h2 id="progress-title">{overallProgress}% done overall</h2>
+            <p>{t("wiiEstimate")}</p>
+          </div>
+          <dl class="pairs progress">
+            {project.progress.map(([name, value, note]) => (
+              <div>
+                <dt>
+                  {t(name)} <span>{value}%</span>
+                </dt>
+                <dd>{t(note)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
 
-  {
-    project.sections.map((section) => (
-      <section>
-        <h2>{t(section.title)}</h2>
-        {section.blocks.map((block) =>
-          "p" in block ? (
-            <p>{t(block.p)}</p>
-          ) : "files" in block ? (
-            <dl>
-              {block.files.map(([path, desc]) => (
-                <div>
-                  <dt>
-                    <code>{path}</code>
-                  </dt>
-                  <dd>{t(desc)}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : "groups" in block ? (
-            <dl>
-              {block.groups.map(([term, list]) => (
-                <div>
-                  <dt>{t(term)}</dt>
-                  <dd>{t(list)}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <figure class:list={{ portrait: block.portrait }}>
-              <Image src={block.figure} alt={t(block.alt)} widths={[400, 800, 1200]} sizes="(min-width: 640px) 576px, 100vw" loading="lazy" />
-            </figure>
-          ),
-        )}
-      </section>
-    ))
-  }
+    <section class="band" aria-labelledby="translation-title">
+      <h2 class="display" id="translation-title">Console code in, PC code out</h2>
+      <Translation />
+    </section>
 
-  {
-    next.slug !== project.slug && (
-      <nav class="next" aria-label={t("nextProject")}>
-        {t("nextProject")}: <a href={`/work/${next.slug}`}>{next.name}</a>
-      </nav>
-    )
-  }
+    <section class="band" aria-labelledby="bugs-title">
+      <h2 class="display" id="bugs-title">Bugs I had to track down</h2>
+      <Bugs />
+    </section>
+
+    {
+      project.sections.slice(2).map((section) => (
+        <section class="band split">
+          <h2>{t(section.title)}</h2>
+          <div class="text">
+            {section.blocks.map((block) =>
+              "p" in block ? (
+                <p>{t(block.p)}</p>
+              ) : "files" in block ? (
+                <dl class="pairs">
+                  {block.files.map(([path, desc]) => (
+                    <div>
+                      <dt>
+                        <code>{path}</code>
+                      </dt>
+                      <dd>{t(desc)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <Image src={block.figure} alt={t(block.alt)} widths={[400, 800, 1200]} sizes="(min-width: 60rem) 42rem, 100vw" loading="lazy" />
+              ),
+            )}
+          </div>
+        </section>
+      ))
+    }
+  </div>
 </Base>
