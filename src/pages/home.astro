@@ -4,12 +4,9 @@ import Button from "../components/Button.astro";
 import Icon from "../components/Icon.astro";
 import Stage from "../components/Stage.astro";
 import Status from "../components/Status.astro";
-import VesnaNotice from "../components/VesnaNotice.astro";
-import VesnaPhases from "../components/VesnaPhases.astro";
 import { downloadUrl } from "../data/releases";
 import { overallProgress, projects } from "../data/projects";
 import { getPosts } from "../data/blog";
-import { vesna, vesnaProgress } from "../data/vesna";
 
 const [project] = projects;
 const [latest] = await getPosts();
@@ -34,19 +31,6 @@ const pages = [
     <p class="actions">
       <Button href={`/work/${project.slug}`}>Read the case study</Button>
       <Button href={downloadUrl} icon="download" quiet>Download the launcher</Button>
-    </p>
-  </section>
-
-  <section class="band vesna" aria-labelledby="vesna-title">
-    <VesnaNotice />
-    <h2 class="display" id="vesna-title">{vesna.name}</h2>
-    <div class="split intro">
-      <p class="large">{vesna.summary} {vesna.aim}</p>
-      <p>About {vesnaProgress}% done. {vesna.estimate}</p>
-    </div>
-    <VesnaPhases brief />
-    <p class="actions">
-      <Button href={vesna.path}>See the plan and the progress</Button>
     </p>
   </section>
 
@@ -75,14 +59,6 @@ const pages = [
 
   .actions {
     margin-top: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .vesna {
-    padding-bottom: 0;
-  }
-
-  .vesna .display {
-    margin-top: clamp(2.5rem, 5vw, 4.5rem);
   }
 
   .index {

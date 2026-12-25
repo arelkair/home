@@ -6,7 +6,6 @@ The portfolio of Arel Kair (arelkair.dev), built with Astro as a fully static si
 
 - `/home` - The opening that comes apart, Wii Party Recomp and links to the other pages. `/` redirects here (in `vercel.json` for production and `astro.config.mjs` for development)
 - `/work` and `/work/wii-party-recomp` - Project index and case study, with the translated routine and the solved bugs
-- `/work/vesna-linux` - Vesna Linux: what it is, the notice that it is not available, the eight phases and the plan. It also has a section on `/home` and an entry on `/work`
 - `/about` - Who I am, timeline and tools
 - `/blog` - The posts
 - `/blog/releases` - Every release of Wii Party Recomp, with a filter
@@ -25,8 +24,6 @@ The portfolio of Arel Kair (arelkair.dev), built with Astro as a fully static si
 - `src/components/Translation.astro`, `Bugs.astro`, `Status.astro` - Parts of the project story
 - `src/data/profile.ts` - Navigation, profiles, timeline and tools
 - `src/data/releases.ts` - One line per release of Wii Party Recomp. Add the new one at the top: it feeds `/blog/releases` and the RSS, and links to the download page instead of GitHub
-- `src/data/vesna.ts` - Everything the site says about Vesna Linux. To update the progress, change `done` in its phase; the percentages and the columns follow. A phase without a task list uses 0 or 1 of 1
-- `src/components/VesnaNotice.astro`, `VesnaPhases.astro` - The notice and the phases, fed only by that file
 - `src/data/projects.ts`, `src/i18n/en.json` - The case study and its text
 - `src/content/blog/*.md` - Posts in Markdown (title, description, date, draft); files starting with `_` are never published
 - `src/styles/global.css` - Tokens, base styles and the few classes shared by several pages. Everything else is styled inside its component, so each page only carries the CSS it uses

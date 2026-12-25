@@ -3,13 +3,11 @@ import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
 import Hero from "../../components/Hero.astro";
-import VesnaNotice from "../../components/VesnaNotice.astro";
 import { t } from "../../i18n";
 import { projects } from "../../data/projects";
-import { vesna, vesnaProgress } from "../../data/vesna";
 ---
 
-<Base path="/work" title="Work" description="Projects by Arel Kair: a Wii Party recompilation for PC, and Vesna Linux, a distribution that is not available yet.">
+<Base path="/work" title="Work" description="Projects by Arel Kair: a Wii Party recompilation for PC.">
   <Hero title="Work" />
   <ul class="light band">
     {
@@ -32,27 +30,10 @@ import { vesna, vesnaProgress } from "../../data/vesna";
         </li>
       ))
     }
-    <li class="split">
-      <div class="title">
-        <h2>{vesna.name}</h2>
-      </div>
-      <div class="text">
-        <VesnaNotice />
-        <p class="large">{vesna.summary}</p>
-        <p class="meta">In development, about {vesnaProgress}% done by phases, as an estimate.</p>
-        <p class="actions">
-          <Button href={vesna.path}>See the plan and the progress</Button>
-        </p>
-      </div>
-    </li>
   </ul>
 </Base>
 
 <style>
-  li + li {
-    margin-top: var(--band);
-  }
-
   .title {
     display: grid;
     align-content: start;
