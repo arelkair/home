@@ -6,6 +6,7 @@
   --forest: #00672a;
   --green: #00a238;
   --mint: #9be7b8;
+  --pick: linear-gradient(var(--white), #d3f4df 50%, #a3e6bc 50%, #bdeecf);
   --ground: #e3e3e3;
   --ink: var(--black);
   --accent: var(--forest);
@@ -186,8 +187,8 @@ pre {
 
 .icon {
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .tile {
@@ -207,8 +208,10 @@ pre {
   transition: translate 180ms ease;
 }
 
-a:hover .tile {
-  background-color: var(--mint);
+a:is(:hover, :focus-visible) .tile {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--white);
 }
 
 [data-icon] {

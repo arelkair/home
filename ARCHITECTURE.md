@@ -17,7 +17,7 @@ The portfolio of Arel Kair (arelkair.dev), built with Astro as a fully static si
 - `src/layouts/Base.astro` - Document head, header and footer. `plain` leaves the gradient out of the footer on pages that end in black
 - `src/components/Stage.astro` - The opening; its text is in `src/data/layers.ts`
 - `src/components/Hero.astro` - The title of every other page
-- `src/components/Icon.astro` - Fluent UI System Icons and Simple Icons, inlined at build time. Add new names in `src/data/icons.ts` too
+- `src/components/Icon.astro` - Pixelarticons, inlined at build time. Add new names in `src/data/icons.ts` too
 - `src/components/Button.astro` - Every button: solid, or `quiet` for the second choice
 - `src/components/Top.astro` - The round button that goes back to the top. It is a sticky link inside a tall track that starts below the second screen, so it needs no script, and it comes to rest in the footer
 - `src/components/Translation.astro`, `Bugs.astro`, `Status.astro` - Parts of the project story

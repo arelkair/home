@@ -65,13 +65,10 @@ const { path } = Astro.props;
     font-size: 1.0625rem;
   }
 
-  nav a:is(:hover, :focus-visible) {
-    background: var(--mint);
-  }
-
-  nav a[aria-current] {
-    background: var(--black);
-    color: var(--white);
+  nav a:is(:hover, :focus-visible, [aria-current]) {
+    border-color: var(--forest);
+    background: var(--pick);
+    color: var(--black);
   }
 
   @media (max-width: 30rem) {

@@ -31,12 +31,20 @@ const { href, icon = href.startsWith("/") ? "next" : "out", quiet = false } = As
     text-decoration: none;
   }
 
-  .button:hover {
-    background-color: var(--mint);
+  .button:is(:hover, :focus-visible) {
+    border-color: var(--forest);
+    background: var(--pick);
+  }
+
+  .button:is(:hover, :focus-visible) .tile {
+    border-color: var(--forest);
+    background: var(--forest);
+    color: var(--white);
   }
 
   .button:active {
-    background-image: url("@spiritov/ds.css/dist/assets/images/button_lg_active.png");
+    background: #a3e6bc;
+    translate: 0 2px;
   }
 
   .button:focus-visible {

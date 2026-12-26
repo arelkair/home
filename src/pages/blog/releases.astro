@@ -93,13 +93,13 @@ const kinds: Record<Kind, [string, IconName]> = { new: ["New", "spark"], fix: ["
   }
 
   label:hover {
-    background: var(--mint);
+    background: var(--pick);
     color: var(--black);
   }
 
   label:has(:checked) {
-    background: var(--ink);
-    color: var(--ground);
+    background: var(--pick);
+    color: var(--black);
   }
 
   label:has(:focus-visible) {
@@ -147,7 +147,7 @@ const kinds: Record<Kind, [string, IconName]> = { new: ["New", "spark"], fix: ["
   }
 
   a:hover {
-    background: var(--mint);
+    background: var(--pick);
   }
 
   a :global(.icon) {

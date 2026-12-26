@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import logo from "../../assets/work/wiiparty-ds.svg";
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
 import Hero from "../../components/Hero.astro";
@@ -14,7 +14,7 @@ import { projects } from "../../data/projects";
       projects.map((project) => (
         <li class="split">
           <div class="title">
-            <Image src={project.icon} alt="" widths={[96, 192]} sizes="96px" loading="eager" />
+            <img class="logo" src={logo.src} alt="" width="192" height="192" />
             <h2>{project.name}</h2>
           </div>
           <div class="text">
@@ -40,9 +40,10 @@ import { projects } from "../../data/projects";
     gap: 1.5rem;
   }
 
-  .title img {
-    width: 6rem;
-    height: auto;
+  .logo {
+    justify-self: start;
+    width: 12rem;
+    height: 12rem;
   }
 
   h2 {
