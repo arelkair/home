@@ -25,21 +25,12 @@ import Icon from "./Icon.astro";
     top: calc(100dvh - 4.25rem);
     display: block;
     width: 2.75rem;
-    border-radius: 50%;
     pointer-events: auto;
   }
 
   .tile {
     width: 2.75rem;
     height: 2.75rem;
-    border-radius: 50%;
-    background: var(--black);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--white) 26%, var(--black));
-    color: var(--white);
-  }
-
-  a:is(:hover, :focus-visible) .tile {
-    box-shadow: none;
   }
 
   @container (height < 6rem) {

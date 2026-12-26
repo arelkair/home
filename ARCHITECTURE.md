@@ -17,7 +17,6 @@ The portfolio of Arel Kair (arelkair.dev), built with Astro as a fully static si
 - `src/layouts/Base.astro` - Document head, header and footer. `plain` leaves the gradient out of the footer on pages that end in black
 - `src/components/Stage.astro` - The opening; its text is in `src/data/layers.ts`
 - `src/components/Hero.astro` - The title of every other page
-- `src/components/Columns.astro` - The gradient columns; `down` hangs them from the top
 - `src/components/Icon.astro` - Fluent UI System Icons and Simple Icons, inlined at build time. Add new names in `src/data/icons.ts` too
 - `src/components/Button.astro` - Every button: solid, or `quiet` for the second choice
 - `src/components/Top.astro` - The round button that goes back to the top. It is a sticky link inside a tall track that starts below the second screen, so it needs no script, and it comes to rest in the footer
@@ -39,9 +38,9 @@ Write those animations with separate properties (`animation-name`, `animation-ti
 
 There is no logo: the name is written in text. The favicon is a small version of the gradient columns.
 
-Near-black and near-white, with green where one turns into the other. `Columns.astro` draws that change with 48 CSS gradients, sharp at any size because there is no image and no blur. The system light or dark mode does not change the pages.
+The look is the DS Lite firmware, from `@spiritov/ds.css`: a light grid ground, grey status bars at the top and bottom, pixel-cut buttons and panels and green as the accent. The system light or dark mode does not change the pages.
 
-Instrument Sans sets everything at weights 400 and 500; the monospace face is only for code. Text starts on the left edge. Links that lead somewhere are buttons with an icon in its own tile: an arrow stays on the site, a diagonal arrow leaves it. There are no colored underlines. On hover a button only shifts its tone and its arrow moves two or three pixels in the direction it points (`.tile` in `global.css`). Nothing grows, fills or leaves. The current page is a soft tile in the header, which scrolls away with the page. The browser tab always says "Arel Kair"; the page name is only in the sharing tags. Components read `--ground`, `--ink`, `--soft`, `--line` and `--accent`, which `.light` redefines.
+The ds.css pixel font sets everything at one weight; the monospace face is only for code. Text starts on the left edge. Links that lead somewhere are buttons with an icon in its own tile: an arrow stays on the site, a diagonal arrow leaves it. There are no colored underlines. On hover a button only shifts its tone and its arrow moves two or three pixels in the direction it points (`.tile` in `global.css`). Nothing grows, fills or leaves. The current page is a soft tile in the header, which scrolls away with the page. The browser tab always says "Arel Kair"; the page name is only in the sharing tags. Components read `--ground`, `--ink`, `--soft`, `--line` and `--accent`, which `.light` redefines.
 
 The contact cards fade into their gradient on hover and focus; nothing moves. With a mouse the scrollbar is a full pill with space around it and no arrows; phones keep their own, and Firefox only allows its colors and width. Gradients do not animate when a page loads. The release filter is CSS only, with radio buttons and `:has()`. On wide screens the bug cards stack over each other while scrolling. Moving between pages uses a short cross-document view transition.
 

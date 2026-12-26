@@ -71,7 +71,7 @@ const kinds: Record<Kind, [string, IconName]> = { new: ["New", "spark"], fix: ["
     margin-inline: calc(var(--edge) * -1);
     padding: 0.625rem var(--edge);
     border: 0;
-    background: var(--ground);
+    background: var(--white);
   }
 
   legend {
@@ -86,11 +86,10 @@ const kinds: Record<Kind, [string, IconName]> = { new: ["New", "spark"], fix: ["
     gap: 0.5rem;
     min-height: 2.75rem;
     padding-inline: 0.75rem 1rem;
-    border-radius: var(--radius);
-    background: var(--line);
-    font-weight: 500;
+    border: 2px solid var(--edge-grey);
+    clip-path: var(--cut);
+    background: var(--ground);
     cursor: pointer;
-    transition: background-color 160ms ease, color 160ms ease;
   }
 
   label:hover {
@@ -148,7 +147,7 @@ const kinds: Record<Kind, [string, IconName]> = { new: ["New", "spark"], fix: ["
   }
 
   a:hover {
-    background: var(--line);
+    background: var(--mint);
   }
 
   a :global(.icon) {

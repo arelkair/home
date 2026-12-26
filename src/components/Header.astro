@@ -8,7 +8,7 @@ interface Props {
 const { path } = Astro.props;
 ---
 
-<header class="head">
+<header class="head bar-lg">
   <a class="brand" href="/home" rel="home">Arel Kair</a>
   <nav aria-label="Main">
     {
@@ -28,6 +28,9 @@ const { path } = Astro.props;
     align-items: center;
     gap: 1rem;
     height: 4.25rem;
+    background-size: 4px 100%;
+    background-color: var(--grey);
+    border-color: var(--edge-grey);
     padding-inline: var(--edge);
   }
 
@@ -40,9 +43,8 @@ const { path } = Astro.props;
     align-items: center;
     min-height: 2.75rem;
     font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
+    font-weight: 400;
+        white-space: nowrap;
   }
 
   nav {
@@ -56,20 +58,20 @@ const { path } = Astro.props;
     align-items: center;
     min-height: 2.75rem;
     padding-inline: 0.875rem;
-    border-radius: var(--radius);
-    color: var(--soft);
+    border: 2px solid var(--edge-grey);
+    clip-path: var(--cut);
+    background: var(--white);
+    color: var(--black);
     font-size: 1.0625rem;
-    transition: color 160ms ease, background-color 160ms ease;
   }
 
   nav a:is(:hover, :focus-visible) {
-    background: color-mix(in oklab, var(--mint) 18%, transparent);
-    color: var(--mint);
+    background: var(--mint);
   }
 
   nav a[aria-current] {
-    background: var(--line);
-    color: var(--ink);
+    background: var(--black);
+    color: var(--white);
   }
 
   @media (max-width: 30rem) {

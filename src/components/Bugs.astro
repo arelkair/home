@@ -34,9 +34,15 @@ import { bugs } from "../data/bugs";
     align-content: space-between;
     gap: 2.5rem clamp(2rem, 6vw, 6rem);
     padding: clamp(1.5rem, 4vw, 4rem);
-    border-radius: 0.75rem;
+    border: 4px solid var(--line);
+    clip-path: var(--cut);
     background: var(--ground);
     color: var(--ink);
+  }
+
+  .bugs li :global(.button) {
+    --ink: var(--black);
+    color: var(--black);
   }
 
   .bugs li:nth-child(2) {
@@ -44,7 +50,7 @@ import { bugs } from "../data/bugs";
   }
 
   .bugs li:nth-child(3) {
-    --ground: var(--mint);
+    --ground: var(--white);
     --ink: var(--black);
   }
 
@@ -52,7 +58,6 @@ import { bugs } from "../data/bugs";
     max-width: 13em;
     font-size: clamp(1.875rem, 4.6vw, 4.75rem);
     line-height: 1;
-    letter-spacing: -0.035em;
   }
 
   .bugs li > div {

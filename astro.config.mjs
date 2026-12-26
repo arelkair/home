@@ -8,5 +8,6 @@ export default defineConfig({
   build: { format: "file", inlineStylesheets: "always" },
   markdown: { syntaxHighlight: false },
   server: { port: 4321 },
+  vite: { build: { assetsInlineLimit: 0 } },
   integrations: [sitemap()],
 });

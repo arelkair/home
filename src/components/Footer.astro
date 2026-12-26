@@ -1,5 +1,4 @@
 ---
-import Columns from "./Columns.astro";
 import Icon from "./Icon.astro";
 import { profiles } from "../data/profile";
 
@@ -12,8 +11,7 @@ const { plain, contact } = Astro.props;
 ---
 
 <footer>
-  {!plain && <div class="art"><Columns down /></div>}
-  <div class="row">
+  <div class="row bar-lg-reverse" class:list={{ plain }}>
     <p>Arel Kair</p>
     {
       !contact && (
@@ -32,12 +30,11 @@ const { plain, contact } = Astro.props;
 </footer>
 
 <style>
-  .art {
-    position: relative;
-    height: clamp(12rem, 24vw, 24rem);
-  }
-
   .row {
+    height: auto;
+    background-size: 4px 100%;
+    background-color: var(--grey);
+    border-color: var(--edge-grey);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -48,8 +45,8 @@ const { plain, contact } = Astro.props;
 
   .row p {
     max-width: calc(100% - 3.75rem);
-    color: var(--soft);
-    font-size: 0.875rem;
+    color: var(--black);
+    font-size: 1rem;
   }
 
   ul {

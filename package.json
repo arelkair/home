@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@spiritov/ds.css": "^2.7.4",
     "astro": "^7.4.2"
   },
   "devDependencies": {

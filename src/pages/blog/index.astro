@@ -1,7 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Button from "../../components/Button.astro";
-import Columns from "../../components/Columns.astro";
 import Icon from "../../components/Icon.astro";
 import { formatDate, getPosts, minutes } from "../../data/blog";
 import { releases } from "../../data/releases";
@@ -13,7 +12,6 @@ const [latest, ...posts] = await getPosts();
   <header class="top">
     <h1>Blog</h1>
     <a class="latest" href={`/blog/${latest.id}`}>
-      <span class="art"><Columns down /></span>
       <span class="latest-text">
         <span class="title">{latest.data.title}</span>
         <span class="about">{latest.data.description}</span>
@@ -65,18 +63,12 @@ const [latest, ...posts] = await getPosts();
     justify-content: space-between;
     align-items: end;
     gap: 1.5rem;
-    min-height: clamp(26rem, 44vw, 42rem);
+    min-height: clamp(14rem, 24vw, 22rem);
     padding: clamp(1.25rem, 3vw, 3rem);
     overflow: hidden;
-    border-radius: 0.75rem;
-    box-shadow: inset 0 0 0 1px var(--line);
-  }
-
-  .art {
-    position: absolute;
-    z-index: -1;
-    inset: 0 0 auto;
-    height: 64%;
+    border: 2px solid var(--edge-grey);
+    clip-path: var(--cut);
+    background: var(--white);
   }
 
   .latest-text {
@@ -89,9 +81,8 @@ const [latest, ...posts] = await getPosts();
     max-width: 13em;
     color: var(--ink);
     font-size: clamp(2rem, 5.4vw, 5.75rem);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.04em;
     text-wrap: balance;
   }
 
@@ -100,15 +91,6 @@ const [latest, ...posts] = await getPosts();
     color: var(--ink);
     font-size: clamp(1.125rem, 1.5vw, 1.375rem);
     line-height: 1.4;
-  }
-
-  .latest .tile {
-    background: var(--white);
-    color: var(--black);
-  }
-
-  .latest:is(:hover, :focus-visible) .tile {
-    background: var(--mint);
   }
 
   li a {
@@ -132,7 +114,6 @@ const [latest, ...posts] = await getPosts();
   h2 {
     font-size: clamp(1.75rem, 4vw, 4.25rem);
     line-height: 1.02;
-    letter-spacing: -0.04em;
   }
 
   li p {

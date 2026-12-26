@@ -49,10 +49,10 @@ import { profiles } from "../data/profile";
     min-height: clamp(10rem, 19vw, 18rem);
     padding: clamp(1.25rem, 2vw, 2rem);
     overflow: hidden;
-    border-radius: 0.75rem;
-    background: var(--line);
+    border: 2px solid var(--edge-grey);
+    clip-path: var(--cut);
+    background: var(--white);
     text-decoration: none;
-    transition: color 320ms ease;
   }
 
   a::before {
@@ -60,9 +60,9 @@ import { profiles } from "../data/profile";
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: linear-gradient(in oklab to top, var(--white), var(--mint) 60%, var(--green));
+    background: var(--mint);
     opacity: 0;
-    transition: opacity 320ms ease;
+    transition: opacity 160ms ease;
   }
 
   .top {
@@ -79,20 +79,18 @@ import { profiles } from "../data/profile";
 
   .name {
     font-size: clamp(1.75rem, 3vw, 3rem);
-    font-weight: 500;
+    font-weight: 400;
     line-height: 1;
-    letter-spacing: -0.035em;
   }
 
   li:first-child a {
     min-height: clamp(15rem, 27vw, 26rem);
-    background: linear-gradient(in oklab 100deg, var(--mint), var(--green) 120%);
+    background: var(--mint);
     color: var(--black);
   }
 
   li:first-child .name {
     font-size: clamp(3rem, 9vw, 10rem);
-    letter-spacing: -0.045em;
   }
 
   a:is(:hover, :focus-visible) {

@@ -1,6 +1,4 @@
 ---
-import Columns from "./Columns.astro";
-
 interface Props {
   title: string;
   plain?: boolean;
@@ -13,7 +11,6 @@ const { title, plain = false, long = false } = Astro.props;
 <header class:list={["hero", { long }]}>
   <h1>{title}</h1>
   <slot />
-  {!plain && <div class="art"><Columns /></div>}
 </header>
 
 <style>
@@ -21,7 +18,7 @@ const { title, plain = false, long = false } = Astro.props;
     display: grid;
     justify-items: start;
     gap: clamp(1.5rem, 3vw, 2.5rem);
-    padding: clamp(2.5rem, 6vw, 6rem) var(--edge) 0;
+    padding: clamp(2.5rem, 5vw, 5rem) var(--edge) clamp(2.5rem, 5vw, 5rem);
   }
 
   .hero > :global(p) {
@@ -33,15 +30,8 @@ const { title, plain = false, long = false } = Astro.props;
 
   .long h1 {
     max-width: 12em;
-    font-size: clamp(2.75rem, 8vw, 8.5rem);
+    font-size: clamp(2.5rem, 6vw, 6rem);
     line-height: 0.95;
     text-wrap: balance;
-  }
-
-  .art {
-    position: relative;
-    justify-self: stretch;
-    height: clamp(13rem, 28vw, 28rem);
-    margin-inline: calc(var(--edge) * -1);
   }
 </style>

@@ -1,7 +1,7 @@
 ---
-import "@fontsource-variable/instrument-sans/wght.css";
+import "@spiritov/ds.css/dist/ds.css";
 import "../styles/global.css";
-import instrumentSans from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
+import dsFont from "@spiritov/ds.css/dist/assets/fonts/nitrods-font.ttf?url";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Top from "../components/Top.astro";
@@ -39,8 +39,8 @@ const person = {
     <title>Arel Kair</title>
     <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0d0b" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#e3e3e3" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Arel Kair" />
     <meta property="og:title" content={pageTitle} />
@@ -51,14 +51,14 @@ const person = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Arel Kair. I take programs apart." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href={instrumentSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dsFont} as="font" type="font/ttf" crossorigin />
     <link rel="icon" href="/favicon.svg?v=10" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Arel Kair" href="/rss.xml" />
     <script type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] })} />
     {path === "/home" && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
-  <body id="top">
+  <body id="top" class="ds-grid">
     <a class="skip" href="#main">Skip to content</a>
     <Header path={path} />
     <main id="main" tabindex="-1">

@@ -20,41 +20,36 @@ const { href, icon = href.startsWith("/") ? "next" : "out", quiet = false } = As
   .button {
     display: inline-flex;
     align-items: center;
-    gap: 1.125rem;
-    padding: 0.375rem 0.375rem 0.375rem 1.125rem;
-    border-radius: var(--radius);
-    background: var(--ink);
-    color: var(--ground);
-    font-weight: 500;
+    gap: 0.875rem;
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+    border: 2px solid var(--edge-grey);
+    clip-path: var(--cut);
+    background: var(--grey) url("@spiritov/ds.css/dist/assets/images/button_lg.png") center / 100% 100%;
+    background-blend-mode: hard-light;
+    color: var(--black);
     line-height: 1.25;
     text-decoration: none;
-    transition: background-color 180ms ease;
   }
 
   .button:hover {
-    background: color-mix(in oklab, var(--ink) 86%, var(--ground));
+    background-color: var(--mint);
+  }
+
+  .button:active {
+    background-image: url("@spiritov/ds.css/dist/assets/images/button_lg_active.png");
+  }
+
+  .button:focus-visible {
+    outline-offset: -4px;
   }
 
   .button .tile {
     width: 2.5rem;
     height: 2.5rem;
-    border-radius: 0.375rem;
-    background: var(--mint);
-    color: var(--black);
+    background-color: var(--green);
   }
 
-  .quiet {
-    background: var(--line);
-    color: var(--ink);
-  }
-
-  .quiet:hover {
-    background: color-mix(in oklab, var(--ink) 20%, var(--ground));
-  }
-
-  .quiet .tile,
-  .quiet:hover .tile {
-    background: color-mix(in oklab, var(--ink) 10%, transparent);
-    color: var(--ink);
+  .quiet .tile {
+    background-color: var(--grey);
   }
 </style>
